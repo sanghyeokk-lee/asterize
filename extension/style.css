@@ -1,0 +1,17 @@
+:root { --asterize-color: #ffd84a; }
+#asterize-box { position: absolute; left: 0; right: 0; z-index: 60; text-align: center; pointer-events: none; padding: 0 5%; transition: top .15s, bottom .15s;
+  font-family: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", system-ui, sans-serif; font-weight: 600; line-height: 1.62; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; white-space: pre-line; }
+#asterize-box span { display: inline; pointer-events: auto; cursor: grab; user-select: none; padding: .14em .5em .18em; border-radius: .14em; background: rgba(8, 8, 8, var(--shade, .72)); color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, .85), 0 1px 2px rgba(0, 0, 0, .7); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#asterize-box.held { z-index: 70; transition: none; }
+#asterize-box.held span { cursor: grabbing; }
+#asterize-box:not(.held) dfn { cursor: pointer; }
+#asterize-box .note { margin-top: .1em; font-weight: 500; }
+#asterize-box .note span { color: var(--asterize-color); }
+#asterize-box i { color: var(--asterize-color); font-size: 1.25em; font-style: normal; font-weight: 800; line-height: 1; }
+.asterize-word { font-style: normal; text-decoration: underline dotted var(--asterize-color); text-decoration-thickness: .09em; text-underline-offset: .16em; }
+#asterize-box.dim span { font-size: .72em; font-weight: 500; color: #cfcfcf; }
+#asterize-btn { opacity: .85; vertical-align: top; }
+#asterize-btn svg { display: block; width: 22px !important; height: 22px !important; margin: 0 auto; padding: 0; fill: #fff; pointer-events: none; }
+#asterize-btn .star { fill: none; stroke: var(--asterize-color); stroke-width: 16; }
+#asterize-btn[aria-pressed="true"] { opacity: 1; }
+#asterize-btn[aria-pressed="true"] .dot, #asterize-btn[aria-pressed="false"] .star { display: none; }

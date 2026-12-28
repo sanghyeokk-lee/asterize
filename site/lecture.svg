@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect width="640" height="360" fill="#c9d3e3"/>
+  <rect y="284" width="640" height="76" fill="#94a1b8"/>
+
+  <rect x="34" y="30" width="410" height="232" rx="6" fill="#6d7a92"/>
+  <rect x="40" y="36" width="398" height="220" rx="3" fill="#fff"/>
+  <text x="62" y="92" font-size="22" font-weight="700" fill="#1d1d1f">Help desk bot</text>
+  <g font-size="14" font-weight="600" text-anchor="middle" fill="#1d1d1f">
+    <rect x="62" y="116" width="96" height="42" rx="8" fill="#e3ecfb"/><text x="110" y="142">Question</text>
+    <rect x="191" y="116" width="96" height="42" rx="8" fill="#e3ecfb"/><text x="239" y="142">Search</text>
+    <rect x="320" y="116" width="96" height="42" rx="8" fill="#e3ecfb"/><text x="368" y="142">Answer</text>
+  </g>
+  <path d="M164 137h20m-6-5 6 5-6 5M293 137h20m-6-5 6 5-6 5" fill="none" stroke="#6d7a92" stroke-width="2.5"/>
+  <g fill="#f4f5f7" stroke="#aab3c2" stroke-width="2">
+    <path d="M176 178h34v44h-34zM222 178h34v44h-34zM268 178h34v44h-34z"/>
+    <path d="M183 188h20m-20 8h20m-20 8h12M229 188h20m-20 8h20m-20 8h12M275 188h20m-20 8h20m-20 8h12"/>
+  </g>
+  <path d="m199 212 12 12m0-12-12 12M245 212l12 12m0-12-12 12M291 212l12 12m0-12-12 12" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
+
+  <path d="M514 214 462 176" stroke="#2f5d8a" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="455" cy="171" r="9" fill="#e9b48f"/>
+  <path d="M500 330v-104q0-28 32-28t32 28v104z" fill="#3a6ea5"/>
+  <rect x="524" y="176" width="16" height="28" rx="8" fill="#d99f78"/>
+  <circle cx="532" cy="158" r="25" fill="#e9b48f"/>
+  <path d="M506 160q-4-34 28-34 30 0 25 34-6-16-20-18-16 6-33 18z" fill="#3b2a22"/>
+  <path d="M484 262h112l-10 98h-92z" fill="#7a5a43"/>
+  <rect x="476" y="254" width="128" height="12" rx="4" fill="#93705a"/>
+</svg>

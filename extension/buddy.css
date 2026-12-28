@@ -1,0 +1,109 @@
+#asterize-layer { position: absolute; z-index: 61; width: 0; height: 0; contain: layout; }
+html > #asterize-layer { z-index: 2000; }
+#asterize-buddy { --color: var(--asterize-color); position: absolute; touch-action: none; }
+#asterize-buddy button, #asterize-bubble button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#asterize-buddy .star { display: block; width: 100%; height: 100%; border-radius: 50%; touch-action: none; }
+#asterize-buddy.held { z-index: 2; }
+#asterize-buddy.held .star { cursor: grabbing; }
+#asterize-buddy svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; pointer-events: none; }
+#asterize-buddy[data-is="asleep"] .body { opacity: .85; }
+#asterize-buddy .mustache { fill: #f4f4f4; stroke: #0d0d0d; stroke-width: 2; }
+#asterize-buddy :is(.laugh, .wink, .cry), #asterize-buddy:not([data-face="sleep"]) .sleep, #asterize-buddy[data-face="sleep"] .calm, #asterize-buddy:not([data-face="talk"]) .talk, #asterize-buddy:is([data-face="talk"], [data-face="think"]) .smile { display: none; }
+#asterize-buddy:not([data-face="think"]) :is(.glasses, .mustache) { opacity: 0; }
+#asterize-buddy :is(.body, .eyes, .talk, .glasses, .mustache) { transform-box: fill-box; transform-origin: center; }
+#asterize-buddy .talk { transform-origin: top; }
+
+#asterize-buddy .quit { position: absolute; top: -7px; right: -2px; width: 17px; height: 17px; border-radius: 50%; background: #0d0d0d; color: #fff; font: 600 13px/17px system-ui, sans-serif; text-align: center; opacity: 0; }
+#asterize-buddy:hover .quit, #asterize-buddy:has(:focus-visible) .quit { opacity: 1; }
+#asterize-buddy.held .quit { opacity: 0; }
+#asterize-buddy button:focus-visible, #asterize-bubble button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 5px #0d0d0d; }
+
+#asterize-bubble { position: absolute; z-index: 1; box-sizing: border-box; display: flex; flex-direction: column; gap: .4em; width: max-content; --paper: rgba(13, 13, 13, .92); color: #fff; text-align: left; pointer-events: none;
+  font-family: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", system-ui, sans-serif; font-weight: 500; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-line; }
+#asterize-bubble .card { display: flex; flex-direction: column; flex: none; padding: .6em .8em .65em; border-radius: .7em; background: var(--paper); pointer-events: auto; }
+#asterize-bubble .card:only-child { flex: 0 1 auto; min-height: 0; }
+#asterize-bubble.rolls { overflow-y: auto; overscroll-behavior: contain; }
+#asterize-layer.out #asterize-bubble { --paper: #0d0d0d; }
+#asterize-layer.out .card { box-shadow: 0 0 0 1px rgba(255, 255, 255, .24), 0 4px 16px rgba(0, 0, 0, .4); }
+#asterize-bubble::after { content: ""; position: absolute; top: calc(var(--tail) - 6px); border: 6px solid transparent; }
+#asterize-bubble[data-side=""]::after { display: none; }
+#asterize-bubble[data-side="left"]::after { left: 100%; border-left-color: var(--paper); }
+#asterize-bubble[data-side="right"]::after { right: 100%; border-right-color: var(--paper); }
+#asterize-bubble :is(.card, .foot) > :empty { display: none; }
+#asterize-bubble .card > * { flex: none; }
+#asterize-bubble .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+#asterize-bubble .hint { flex: none; color: rgba(255, 255, 255, .65); font-size: .8em; }
+#asterize-bubble [data-key]:not([data-key=""], :empty)::after { content: attr(data-key); display: inline-block; margin-left: .45em; padding: 0 .4em; border: 1px solid rgba(255, 255, 255, .45); border-radius: .3em; font-size: .85em; line-height: 1.35; }
+#asterize-bubble .term { color: var(--asterize-color); font-weight: 700; }
+#asterize-bubble .known { margin-bottom: .5em; padding-bottom: .5em; border-bottom: 1px solid rgba(255, 255, 255, .25); }
+#asterize-bubble .question { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: clip; overflow-clip-margin: content-box; align-self: flex-end; margin: .4em 0 .6em 1.5em; padding: .3em .75em; border-radius: .7em; background: rgba(255, 255, 255, .14); }
+#asterize-bubble .card > .text { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+#asterize-bubble.busy .text { display: flex; align-items: flex-end; }
+#asterize-bubble .dots i { display: inline-block; margin-left: .05em; font-style: normal; }
+#asterize-bubble[data-is="telling"] .text div + div { display: list-item; margin: .5em 0 0 1.1em; }
+#asterize-bubble[data-is="telling"] .text div:first-child:not(:last-child) { font-weight: 700; }
+#asterize-bubble .formula math { width: max-content; }
+#asterize-bubble .formula.wide { display: block; padding-bottom: .2em; font-size: .88em; overflow-x: auto; overflow-y: hidden; }
+#asterize-bubble .text:has(.formula) { padding-bottom: .45em; }
+#asterize-bubble::-webkit-scrollbar, #asterize-bubble :is(.text, .wide)::-webkit-scrollbar { width: 6px; height: 6px; }
+#asterize-bubble::-webkit-scrollbar-thumb, #asterize-bubble :is(.text, .wide)::-webkit-scrollbar-thumb { border-radius: 3px; background: rgba(255, 255, 255, .4); }
+#asterize-bubble .from { margin-top: .5em; color: rgba(255, 255, 255, .65); font-size: .85em; }
+#asterize-bubble[data-is="speaking"] { cursor: pointer; user-select: none; }
+#asterize-bubble:is([data-is="telling"], [data-is="failed"]) .text { cursor: text; user-select: text; }
+#asterize-bubble .foot { display: flex; flex-direction: column; }
+#asterize-bubble .field { position: relative; display: flex; min-width: 0; margin-top: .7em; }
+#asterize-bubble .ask { flex: 1; box-sizing: border-box; width: 15em; min-width: 0; height: 2.3em; margin: 0; padding: 0 2.3em 0 .7em; border: 1px solid rgba(255, 255, 255, .25); border-radius: .5em; outline: 0; background: rgba(255, 255, 255, .05); box-shadow: none; color: #fff; font: inherit; appearance: none; }
+#asterize-bubble .ask::placeholder { color: rgba(255, 255, 255, .6); opacity: 1; }
+#asterize-bubble .ask:focus { border-color: var(--asterize-color); }
+#asterize-bubble .send { position: absolute; top: 50%; right: .35em; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--asterize-color); transform: translateY(-50%); }
+#asterize-bubble .ask:placeholder-shown { padding-right: .7em; }
+#asterize-bubble .ask:placeholder-shown + .send { display: none; }
+#asterize-bubble .send svg { display: block; width: 1em; height: 1em; margin: auto; fill: none; stroke: #0d0d0d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#asterize-bubble .open { margin-top: .4em; padding: .5em 1em; border-radius: .5em; background: var(--asterize-color); color: #0d0d0d; font-weight: 700; }
+#asterize-bubble .open:hover { background: color-mix(in srgb, var(--asterize-color), #fff 30%); }
+#asterize-bubble .done { align-self: flex-end; margin-top: .6em; padding: .25em .8em; border-radius: .4em; background: rgba(255, 255, 255, .16); font-size: .9em; font-weight: 600; }
+#asterize-bubble .done:hover { background: rgba(255, 255, 255, .28); }
+#asterize-bubble.tight .foot { flex-direction: row; align-items: center; gap: .5em; margin-top: .5em; }
+#asterize-bubble.tight .foot > * { margin-top: 0; }
+#asterize-bubble.tight .field { flex: 1; }
+#asterize-bubble.tight .done { flex: none; align-self: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #asterize-buddy .body, #asterize-buddy .quit { transition: opacity .2s; }
+  #asterize-buddy .look { transition: translate .3s ease-out; }
+  #asterize-buddy .face { transition: translate .6s ease-out; }
+  #asterize-buddy svg { transition: rotate .6s ease-out; }
+  #asterize-buddy.looking .look { translate: calc(var(--x) * 4px) calc(var(--y) * 4px); }
+  #asterize-buddy.looking .face { translate: calc(var(--x) * var(--far) * 6px) calc(var(--y) * var(--far) * 5px); }
+  #asterize-buddy.looking svg { rotate: calc(var(--x) * var(--far) * 12deg); }
+  #asterize-buddy.looking[data-face="sleep"] .sleep { display: none; }
+  #asterize-buddy.looking[data-face="sleep"] .calm { display: inline; }
+  #asterize-buddy[data-is="asleep"] .body { animation: asterize-breathe 6s ease-in-out infinite; }
+  #asterize-buddy[data-was="asleep"]:not([data-is="asleep"]) .body { animation: asterize-hop .5s ease-out; }
+  #asterize-buddy:is([data-face="awake"], [data-face="sleep"]) .eyes { animation: asterize-blink 5s infinite; }
+  #asterize-buddy[data-is="thinking"] svg { animation: asterize-tilt 2.4s ease-in-out infinite; }
+  #asterize-buddy[data-is="thinking"] .eyes { animation: asterize-look 2.4s ease-in-out infinite; }
+  #asterize-buddy :is(.glasses, .mustache) { transition: transform .45s cubic-bezier(.3, 1.6, .6, 1), opacity .15s; }
+  #asterize-buddy:not([data-face="think"]) :is(.glasses, .mustache) { transition: transform .4s ease-in, opacity .15s .25s; }
+  #asterize-buddy:not([data-face="think"]) .glasses { transform: translateY(-34px) rotate(-14deg); }
+  #asterize-buddy:not([data-face="think"]) .mustache { transform: scale(.1); }
+  #asterize-buddy .talk { animation: asterize-talk .2s ease-in-out 6 alternate; }
+  #asterize-bubble { animation: asterize-appear .15s ease-out; }
+  #asterize-bubble.busy .text div {
+    background: linear-gradient(100deg, rgba(255, 255, 255, .6) 40%, var(--asterize-color) 50%, rgba(255, 255, 255, .6) 60%) 0 / 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: asterize-flow 2s linear infinite;
+  }
+  #asterize-bubble .dots i { animation: asterize-dot 1.2s ease-in-out infinite; }
+  #asterize-bubble .dots i:nth-child(2) { animation-delay: .15s; }
+  #asterize-bubble .dots i:nth-child(3) { animation-delay: .3s; }
+}
+@keyframes asterize-breathe { 50% { transform: scale(1.04); } }
+@keyframes asterize-hop { 40% { transform: translateY(-16%); } 75% { transform: translateY(0) scale(1.05, .95); } }
+@keyframes asterize-blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.1); } }
+@keyframes asterize-tilt { 0%, 40%, 100% { transform: rotate(-7deg); } 50%, 90% { transform: rotate(7deg); } }
+@keyframes asterize-look { 0%, 40%, 100% { transform: translate(-4px, -4px); } 50%, 90% { transform: translate(4px, -4px); } }
+@keyframes asterize-talk { to { transform: scaleY(.35); } }
+@keyframes asterize-appear { from { opacity: 0; } }
+@keyframes asterize-flow { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes asterize-dot { 25% { transform: translateY(-.32em); } 50% { transform: none; } }

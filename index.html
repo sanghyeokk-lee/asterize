@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Asterize Beta</title>
+<meta name="description" content="유튜브 영어 영상을 한국어로 번역하고, 어려운 용어도 설명해 주는 무료 Chrome 확장 프로그램입니다.">
+<meta property="og:title" content="Asterize Beta">
+<meta property="og:description" content="유튜브 영어 영상을 한국어로 번역하고, 어려운 용어도 설명해 주는 무료 Chrome 확장 프로그램입니다.">
+<meta property="og:image" content="https://sanghyeokk-lee.github.io/asterize/store/1-footnote.png">
+<link rel="icon" href="extension/icon128.png">
+<link rel="stylesheet" href="extension/panel.css">
+<link rel="stylesheet" href="site/site.css">
+
+<header class="top">
+  <a class="logo" href="#top"><img src="extension/icon128.png" alt="" width="40" height="40">Asterize <small>Beta</small></a>
+  <nav><a href="#why">Why?</a><a href="#features">기능</a><a href="#install">설치</a><a href="#privacy">개인정보</a><a href="https://github.com/sanghyeokk-lee/asterize">GitHub</a></nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <div class="voice hello">
+        <div><span class="aster"></span></div>
+        <p><span>안녕하세요, 애스터입니다~</span><br><span>이거 내 이모지야 <b>⭐</b></span></p>
+      </div>
+      <h1>애스터가 유튜브 영상을<br>번역하고, <span><u>어려운 용어</u><i aria-hidden="true">*</i>도</span><br>설명해 줍니다</h1>
+      <p class="sub">강의, 팟캐스트, 인터뷰 등 영어 자막이 있는 영상을 한국어로 번역합니다. 이용 중인 ChatGPT 구독을 연결해 무료로 사용합니다.</p>
+      <a class="big" href="#install">설치하기</a>
+      <p class="sub small">컴퓨터용 Chrome 확장 프로그램입니다.</p>
+    </div>
+
+    <figure>
+      <div class="tab"><i></i><i></i><i></i><span>youtube.com</span></div>
+      <div class="stage" data-is="speaking">
+        <div class="slide">
+          <small>Choosing a model for our help desk</small>
+          <b>Results</b>
+          <table>
+            <tr><th>Model<th>Correct<th>Latency
+            <tr><td>Large<td>91%<td>4.2 s
+            <tr><td>Medium<td>88%<td>2.9 s
+            <tr><td>Small<td>86%<td>0.6 s
+          </table>
+        </div>
+        <div class="bubble" data-press aria-live="polite">
+          <p class="head" data-on="speaking telling asking answered"><u>latency</u><span class="hint" data-on="speaking">자세히</span></p>
+          <p data-on="speaking telling">요청을 보내고 답을 받기까지 걸리는 시간</p>
+          <div class="more" data-on="telling" hidden>
+            <b>고객 문의에는 latency가 짧은 작은 모델을 골랐습니다.</b>
+            <ul>
+              <li>맨 아래 줄은 작은 모델의 결과입니다. 작은 모델은 0.6초, 큰 모델은 4.2초 만에 답합니다. 작은 모델을 쓰면 고객은 답을 3.6초 덜 기다립니다.
+              <li>같은 질문을 100개씩 받는다면 작은 모델은 큰 모델보다 5개 덜 맞히는 셈입니다. 보통 틀린 답 때문에 고객이 다시 문의해야 한다면 빠른 답의 이점이 줄어듭니다.
+            </ul>
+            <button class="ask">5개나 더 틀려도 괜찮나요?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+          </div>
+          <p class="question" data-on="asking answered" hidden>5개나 더 틀려도 괜찮나요?</p>
+          <p class="wait" data-on="thinking asking" hidden>Aster is thinking<i>.</i><i>.</i><i>.</i></p>
+          <div data-on="answered" hidden>
+            <b>괜찮은지는 추가로 틀린 답이 고객에게 어떤 피해를 주는지에 달려 있습니다.</b>
+            <ul>
+              <li>맨 아래 줄의 86%는 틀린 답이 얼마나 심각했는지 알려 주지 않습니다.
+              <li>메뉴 위치를 틀리면 고객이 다시 찾아볼 수 있습니다. 환불 기한을 틀리면 고객이 환불받을 기회를 놓칠 수 있습니다.
+            </ul>
+          </div>
+          <div class="foot" data-on="telling answered" hidden><b class="try" data-on="telling">👆 질문해 보세요!</b><span class="done">이어서 보기</span></div>
+        </div>
+        <button class="star" data-press aria-expanded="false" aria-label="애스터의 latency 설명 보기">
+          <svg class="aster" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g class="arms">
+              <path d="M50 15v70M19.7 32.5l60.6 35M80.3 32.5L19.7 67.5" stroke="#0d0d0d" stroke-width="30"/><circle cx="50" cy="50" r="32" fill="#0d0d0d"/>
+              <path d="M50 15v70M19.7 32.5l60.6 35M80.3 32.5L19.7 67.5" stroke="var(--color)" stroke-width="22.5"/><circle cx="50" cy="50" r="28.5" fill="var(--color)"/>
+            </g>
+            <g class="face" stroke="#0d0d0d" stroke-width="4">
+              <g fill="#ff9d5c" stroke="none" opacity=".8"><ellipse cx="29.5" cy="57" rx="4.6" ry="3"/><ellipse cx="70.5" cy="57" rx="4.6" ry="3"/></g>
+              <g class="glasses"><g fill="#fff" fill-opacity=".6" stroke-width="3.2"><circle cx="37.5" cy="46.5" r="11"/><circle cx="62.5" cy="46.5" r="11"/></g><path d="M48.2 44.5q1.8-1.6 3.6 0M26.6 45l-5-2.5M73.4 45l5-2.5"/></g>
+              <g class="calm">
+                <g class="look"><g class="eyes" stroke="none"><g fill="#0d0d0d"><ellipse cx="38.5" cy="47" rx="5" ry="6.4"/><ellipse cx="61.5" cy="47" rx="5" ry="6.4"/></g><g fill="#fff"><circle cx="40.3" cy="44.5" r="1.9"/><circle cx="63.3" cy="44.5" r="1.9"/></g></g></g>
+                <path d="M44.5 58.5q5.5 5 11 0"/>
+              </g>
+              <g class="laugh"><path d="M33 49q5.5-7.5 11 0M56 49q5.5-7.5 11 0"/><g stroke="none"><path d="M41 55.5h18q0 13-9 13t-9-13z" fill="#0d0d0d"/><path d="M45 65q5-4 10 0-2 3.5-5 3.5t-5-3.5z" fill="#ff7a70"/></g></g>
+              <g class="wink"><g stroke="none"><ellipse cx="38.5" cy="47" rx="5" ry="6.4" fill="#0d0d0d"/><circle cx="40.3" cy="44.5" r="1.9" fill="#fff"/></g><path d="M56 48.5q5.5-6 11 0"/><path d="M49.5 60v5.5a4 4 0 0 0 8 0V59z" fill="#ff7a70" stroke-width="2.4"/><path d="M42.5 57.5q7.5 5.5 15 0"/></g>
+              <path class="mustache" d="M50 58c-5-4-14-2.5-19 8 7 2 15 1.5 19-3.5 4 5 12 5.5 19 3.5-5-10.5-14-12-19-8z" fill="#0d0d0d" stroke="none"/>
+            </g>
+          </svg>
+          <b class="try">눌러 보세요! 👇</b>
+        </button>
+        <p class="caption"><span>저희가 출시한 것은 이 모델이고, 이유는 <u data-press>latency</u>(지연 시간)<i>*</i>입니다.</span></p>
+        <div class="bar">12:04 / 38:51<svg aria-hidden="true" viewBox="16 8 100 100" fill="#fff"><circle cx="30" cy="97" r="8.5"/><circle cx="54" cy="74" r="12.5"/><path d="M88 12v56M63.8 26l48.4 28M112.2 26L63.8 54" fill="none" stroke="#ffd84a" stroke-width="16"/></svg></div>
+      </div>
+      <figcaption>해당 화면은 예시입니다.</figcaption>
+    </figure>
+  </div>
+
+  <section id="why">
+    <h2>유튜브에도 자막이 있는데, 왜 만들었을까요?</h2>
+    <ol class="story">
+      <li>
+        <h3>양질의 영상이 유튜브에 있습니다</h3>
+        <p>Stanford, MIT, CMU의 공개 강의와 팟캐스트, 기조연설을 누구나 볼 수 있습니다.</p>
+        <div class="scene"><small>영어 영상</small><p lang="en"><span>But the old rack kept bringing back the wrong pages.</span></p></div>
+      <li>
+        <h3>하지만 자막이 맥락을 놓칩니다</h3>
+        <p>강사가 말한 RAG를 rack으로 인식해서 ‘선반’이 나옵니다. 더빙은 현장의 소리가 사라져 먹먹합니다.</p>
+        <div class="scene"><small>Google 번역</small><p><span>그러나 오래된 <mark>선반</mark>은 계속해서 잘못된 페이지를 가져왔습니다.</span></p></div>
+      <li>
+        <h3>AI가 자막 전체를 먼저 읽으면 어떨까요?</h3>
+        <p>이미 구독 중인 ChatGPT를 사용하면 추가 비용도 없습니다.</p>
+        <div class="scene"><small>나머지 자막</small>
+          <div class="cards"><div class="say">영어 자막을 읽는 중</div></div><span class="aster" data-act="glasses"></span>
+          <ul lang="en">
+            <li>Anders is our data scientist, and Anders reads every chart twice.
+            <li><b>RAG</b> means retrieval augmented generation, so it looks up documents before it answers.
+            <li>LoRA stands for low rank adaptation, and you only train a few small matrices.
+          </ul></div>
+      <li>
+        <h3>그래서 Asterize를 만들었습니다</h3>
+        <p>맥락에 맞게 번역하고, 어려운 용어에는 각주를 답니다.</p>
+        <div class="scene"><small>Asterize</small>
+          <div class="cards"><div class="say"><b><u>RAG</u></b>관련 문서를 찾아 답변을 만들 때 참고하는 방식</div></div><span class="aster"></span>
+          <p><span>그런데 기존 <u>RAG</u>(검색 증강 생성)<i>*</i>는 자꾸 엉뚱한 페이지를 가져왔습니다.</span></p></div>
+    </ol>
+    <p class="sub small">해당 화면은 예시이며, 번역은 2026년 12월 27일의 실제 결과입니다. Google 번역에는 이 문장만, Asterize에는 나머지 자막도 함께 입력했습니다.</p>
+    <div class="voice name">
+      <span class="aster"></span>
+      <div class="say">
+        <p><b><u>Aster</u></b>그리스어로 별. 제 이름이에요!</p>
+        <p><b><u>asterisk</u></b>그리스어로 작은 별. 각주를 표시하는 별표(*)</p>
+        <p><b><u>Asterize</u></b>asterisk에 -ize를 붙인 이름. 어려운 말에 별표를 달아 설명한다는 뜻</p>
+      </div>
+    </div>
+    <p class="hope">언젠가 유튜브가 이 기능을 기본으로 제공해서, 더 많은 학생에게 도움이 되기를 바랍니다.</p>
+  </section>
+
+  <section id="features">
+    <div class="voice help">
+      <span class="aster"></span>
+      <h2>영상을 보시는 동안 이렇게 도와드릴게요!</h2>
+    </div>
+    <div class="three">
+      <p><b>한국어 자막</b>짧게 끊긴 영어 자막을 문장으로 묶어 번역합니다.</p>
+      <p><b>각주</b>어려운 용어에 별표를 달고, 애스터가 뜻을 한 줄로 설명합니다.</p>
+      <p><b>자세한 설명</b>용어를 누르면 영상을 멈추고, 그 화면과 앞뒤 자막을 바탕으로 설명합니다. 궁금한 점은 바로 질문할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="level">
+    <div>
+      <h2>내 수준에 맞는 각주를 답니다</h2>
+      <p class="sub">경제, 통계, 컴퓨터 과학처럼 분야마다 얼마나 아는지 선택하면 각주와 설명을 그 수준에 맞춥니다.</p>
+      <div class="field"><b>컴퓨터 과학</b><div class="grades" data-at="처음" role="group" aria-label="컴퓨터 과학"><button aria-pressed="true">처음</button><button aria-pressed="false">보통</button><button aria-pressed="false">익숙함</button></div><button class="guide"><b class="try"><i>👈</i> 눌러 보세요!</b><span class="aster"></span></button></div>
+    </div>
+    <div class="scene">
+      <div class="cards" data-for="처음">
+        <div class="say"><b><i>*¹</i> <u>index</u></b>찾는 값이 어디에 있는지 미리 적어 둔 목록</div>
+        <div class="say"><b><i>*²</i> <u>database</u></b>정보를 저장하고 필요할 때 찾을 수 있게 정리한 모음</div>
+      </div>
+      <div class="cards" data-for="보통" hidden><div class="say"><b><u>index</u></b>찾는 값이 어느 행에 있는지 미리 적어 둔 목록</div></div>
+      <span class="aster"></span>
+      <p>
+        <span data-for="처음"><u>index</u>(색인)<i>*¹</i>가 없으면 <u>database</u><i>*²</i>는 모든 row를 읽습니다.</span>
+        <span data-for="보통" hidden><u>index</u>(색인)<i>*</i>가 없으면 database는 모든 row를 읽습니다.</span>
+        <span data-for="익숙함" hidden>index(색인)가 없으면 database는 모든 row를 읽습니다.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <h2>설치하기</h2>
+    <p class="sub">베타 테스트 중이라 Chrome 웹 스토어에는 아직 없습니다. 압축 파일을 내려받아 직접 설치합니다.</p>
+    <h3>필요한 것</h3>
+    <ul class="three">
+      <li><b>컴퓨터용 Chrome 120 이상</b>macOS에서만 확인했습니다. Windows에서는 아직 확인하지 못했습니다.
+      <li><b>ChatGPT Plus 또는 Pro 구독</b>무료 계정으로는 이용할 수 없습니다. 번역하고 설명한 만큼 구독 사용량이 차감됩니다. API 키는 필요하지 않습니다.
+      <li><b>영어 자막이 있는 유튜브 영상</b>자동 생성 자막도 지원합니다.
+    </ul>
+    <h3>설치 순서</h3>
+    <ol>
+      <li><b>asterize-beta.zip</b> 파일을 내려받습니다.<a class="big" href="https://github.com/sanghyeokk-lee/asterize/releases/latest/download/asterize-beta.zip">내려받기</a>
+      <li>압축을 풀고, <b>asterize-beta</b> 폴더를 문서 폴더처럼 계속 보관할 위치로 이동합니다. 설치한 뒤에 이동하거나 삭제하면 작동하지 않습니다.
+      <li>Chrome 주소창에 <b>chrome://extensions</b>를 붙여넣고, 오른쪽 위의 <b>개발자 모드</b>를 켭니다.<button class="big ink copy" aria-live="polite">주소 복사</button>
+      <li><b>압축해제된 확장 프로그램을 로드합니다</b>를 누르고 asterize-beta 폴더를 선택합니다.
+      <li>처음 설정하기 페이지가 열리면 안내에 따라 동의하고 ChatGPT에 로그인합니다. 비밀번호는 OpenAI 페이지에서만 입력합니다. 로그인 정보를 파일로 저장하지 않으므로, Chrome을 종료하면 다시 로그인해야 합니다.
+    </ol>
+  </section>
+
+  <section class="last" id="privacy">
+    <div>
+      <h2>개인정보</h2>
+      <p>Asterize는 자체 서버를 운영하지 않습니다. 자막과 영상 정보, 이용자가 설정한 내용은 이용자의 Chrome에서 OpenAI로 직접 전송됩니다. 자막은 아직 시청하지 않은 부분까지 전체를 전송합니다. 영상 화면 1장은 자세한 설명을 요청하거나 질문하실 때만 전송되며, 입력하신 질문도 함께 전송됩니다.</p>
+      <p>이 소개 페이지에는 광고와 방문 분석 도구가 없습니다. 페이지를 제공하는 GitHub는 보안을 위해 방문자의 IP 주소를 기록합니다.</p>
+      <p><a href="extension/privacy.html">개인정보 처리방침</a></p>
+    </div>
+    <div class="voice">
+      <p>불편한 점이나 바라는 점이 있으시면 알려 주세요! 하나하나 읽고 개선해 나갈게요!</p>
+      <span class="aster"></span>
+      <a class="big ink" href="mailto:asterize.ai@gmail.com?subject=Asterize%20의견">의견 보내기</a>
+    </div>
+  </section>
+</main>
+
+<footer class="sub small">
+  <p><a href="https://github.com/sanghyeokk-lee/asterize">GitHub</a><a href="extension/privacy.html">개인정보 처리방침</a><a href="https://github.com/sanghyeokk-lee/asterize/blob/main/LICENSE">MIT License</a><a href="mailto:asterize.ai@gmail.com">asterize.ai@gmail.com</a></p>
+  <p>번역과 설명은 AI가 생성하므로 틀릴 수 있습니다. OpenAI, YouTube, Google의 공식 서비스가 아닙니다.</p>
+  <p>코드는 Anthropic의 Claude Code를 이용해 작성했습니다.</p>
+</footer>
+<script src="site/site.js"></script>
+</html>
