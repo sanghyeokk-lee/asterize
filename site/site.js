@@ -69,11 +69,13 @@ addEventListener('pointermove', (e) => {
 });
 
 const ACTS = ['wink', 'glasses', 'laugh', 'peek', 'hop'];
-async function play(aster, i = 0) {
-  await rest(1600);
-  if (!still.matches) aster.dataset.act = ACTS[i];
+async function play(aster) {
+  await rest(1600 + Math.random() * 2400);
+  const free = ACTS.filter((act) => !document.querySelector(`.voice [data-act="${act}"]`));
+  if (!still.matches) aster.dataset.act = free[Math.floor(Math.random() * free.length)];
   await rest(2400);
   aster.dataset.act = '';
-  play(aster, (i + 1) % ACTS.length);
+  play(aster);
 }
+for (const [i, aster] of all('.aster').entries()) aster.style.setProperty('--late', `${i * -.5}s`);
 for (const aster of all('.voice .aster')) play(aster);
