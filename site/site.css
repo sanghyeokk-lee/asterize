@@ -112,6 +112,7 @@ main .scene .say { max-width: 25em; }
 [hidden] { display: none !important; }
 
 .channels { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 72px; }
+.channels h2 { text-wrap: balance; }
 .channels ul { grid-area: 1 / 2 / span 2; color: var(--sub); font-size: 16px; }
 .channels b { color: var(--ink); font-size: 18px; }
 .channels .line { padding: 16px 0; border-top: 1px solid var(--line); border-radius: 0; }
