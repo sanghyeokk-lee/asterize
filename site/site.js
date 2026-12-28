@@ -49,6 +49,12 @@ bar.addEventListener('click', ({ target }) => {
   for (const part of all('[data-for]')) part.hidden = part.dataset.for !== level;
 });
 
+const download = document.querySelector('.download');
+fetch('https://api.github.com/repos/sanghyeokk-lee/asterize/releases/latest')
+  .then((answer) => answer.json())
+  .then(({ assets }) => { download.href = assets[0].browser_download_url; })
+  .catch(() => {});
+
 const copy = document.querySelector('.copy');
 copy.addEventListener('click', async () => {
   // Chrome blocks links from web pages to chrome:// addresses.

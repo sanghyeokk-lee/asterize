@@ -10,6 +10,7 @@ const button = (cls, text, work) => press(el('button', cls, text), work);
 const big = (text, work, cls = '') => button(`big ${cls}`, text, work);
 const link = (cls, text, href) => Object.assign(el('a', cls, text), { href, target: '_blank' });
 const bottom = (...kids) => el('footer', '', ...kids);
+const pair = (korean, english) => el('span', 'pair', korean, ' ', el('small', '', english));
 const title = (text, more) => [el('h1', '', text), ...(more ? [el('p', 'sub', more)] : [])];
 function line(tag, image, main, { name, more } = {}) {
   const words = el('span', '', el('b', '', main));
@@ -17,7 +18,13 @@ function line(tag, image, main, { name, more } = {}) {
   if (more) words.append(el('small', '', more));
   return el(tag, 'line', ...(image ? [icon(image)] : []), words);
 }
-const opens = (image, text, href) => Object.assign(line('a', image, text), { href, target: '_blank' });
+const opens = (image, text, href, more) => Object.assign(line('a', image, text, more), { href, target: '_blank' });
+function usage() {
+  const row = opens('', 'ChatGPT 구독 사용 중', USAGE, { more: 'Using ChatGPT plan' });
+  row.classList.add('usage', 'chatgpt');
+  row.append(el('span', '', el('b', '', '사용량 관리'), el('small', '', 'Manage usage')));
+  return row;
+}
 function named(name, e) {
   e.dataset.name = name;
   return e;
@@ -141,11 +148,11 @@ const PAGES = {
     bottom(big('동의하고 시작', () => tell('agree'))),
   ],
   login: () => [
-    aster(), ...title('ChatGPT 로그인', 'Plus 또는 Pro 구독이 필요합니다. 비밀번호는 OpenAI 페이지에서만 입력합니다.'),
+    aster(), ...title('ChatGPT 로그인', '내 ChatGPT 구독(Plus, Pro)으로 번역하며, Asterize 이용료는 없습니다. 비밀번호는 OpenAI 페이지에서만 입력합니다.'),
     ...(account.failed ? [el('p', 'note', account.failed)] : []),
     ...(account.last ? [el('p', 'note', `최근 로그인한 계정: ${account.last}`)] : []),
     bottom(
-      big('Continue with ChatGPT', () => tell('login'), 'ink'),
+      big('Continue with ChatGPT', () => tell('login'), 'chatgpt'),
       ...(account.last ? [button('quiet', '다른 계정으로 로그인', () => tell('login', { fresh: true }))] : [])),
     help(),
   ],
@@ -159,16 +166,13 @@ const PAGES = {
     bottom(big('다른 계정으로 로그인', () => tell('login', { fresh: true }), 'ink')),
     help(),
   ],
-  hello: () => {
-    const on = (next, more) => async () => {
+  hello: () => [
+    aster(), ...title(pair('ChatGPT 구독 사용 중', "You're using your ChatGPT plan"), '번역과 설명에 ChatGPT 구독을 사용합니다. 사용량은 ChatGPT 설정에서 관리할 수 있습니다.'),
+    bottom(big(pair('확인', 'Got it'), async () => {
       await keep({ welcomed: true });
-      go(next, more);
-    };
-    return [
-      aster(), ...title('ChatGPT 연결 완료', '번역에 ChatGPT 구독을 사용합니다. 사용량은 ChatGPT 설정에서 확인하고 조절할 수 있습니다.'),
-      bottom(big('내 수준 설정', on(ORDER[0], { ask: true })), button('quiet', '나중에', on('done'))),
-    ];
-  },
+      go(ORDER[0], { ask: true });
+    })),
+  ],
   done: () => [
     ...title('준비 완료', '유튜브 영상 오른쪽 아래의 점 세 개 버튼이나 키보드의 A를 누르면 한국어 자막이 나옵니다.'),
     player(),
@@ -204,7 +208,9 @@ const PAGES = {
     };
     return [
       ...title('번역 모델'),
-      models().length ? choices(list, now().gpt, pick, modelName) : el('p', 'sub', 'ChatGPT에 연결하면 선택할 수 있습니다.'),
+      ...(models().length
+        ? [choices(list, now().gpt, pick, modelName), el('section', '', usage())]
+        : [el('p', 'sub', 'ChatGPT에 연결하면 선택할 수 있습니다.')]),
       save(),
     ];
   },
@@ -244,7 +250,7 @@ const PAGES = {
   account: () => [
     ...title('OpenAI 계정 설정', account.email),
     el('section', '',
-      opens('bars', '사용량 보기', USAGE),
+      usage(),
       press(line('button', 'leave', '로그아웃'), () => {
         page = 'home';
         tell('logout');
@@ -271,9 +277,9 @@ async function copyMail(b) {
   b.textContent = '복사 완료';
 }
 const NEWS = {
+  '0.40': '번역 모델 화면에서 ChatGPT 사용량 관리로 바로 이동',
   '0.39': '유튜브에서 자막을 켜는 방법을 첫 화면에 표시',
   '0.38': '설명을 읽다가 궁금한 점을 애스터에게 바로 질문',
-  '0.37': '모든 영상에서 자막 전체를 먼저 읽고 번역',
 };
 function news() {
   const { name, version } = chrome.runtime.getManifest();
@@ -292,13 +298,15 @@ function tile(image, name, value, to) {
   return named(name, press(el('button', 'tile', icon(image), el('small', '', name), el('b', '', value)), () => go(to)));
 }
 function trouble() {
-  const [head, ...rest] = account.text.split(/(?<=\.) /);
+  const [first, ...rest] = account.text.split(/(?<=\.) /);
+  const head = first.replace(/\.$/, '');
+  const limit = account.state === 'limit';
   const again = big(checking ? '확인하는 중' : '다시 확인', check, 'soft');
   again.disabled = checking;
   return el('section', 'trouble',
-    el('h2', '', head.replace(/\.$/, '')),
+    limit ? el('h2', 'chatgpt', pair(head, 'Usage limit reached')) : el('h2', '', head),
     el('p', 'sub', rest.join(' ')),
-    ...(account.state === 'limit' ? [link('big', '사용량 보기', USAGE)] : []),
+    ...(limit ? [link('big', pair('사용량 관리', 'Manage usage'), USAGE)] : []),
     again);
 }
 

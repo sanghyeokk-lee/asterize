@@ -26,10 +26,10 @@ Asterize has no server. Chrome sends all the captions of the video, including pa
 
 ## Status
 
-This is a beta. It has been tested on macOS only, and it is not on the Chrome Web Store yet. To try it, download `asterize-beta.zip` from the [latest release](https://github.com/sanghyeokk-lee/asterize/releases/latest), unzip it, and load the folder at `chrome://extensions` with **Developer mode** on.
+This is a beta. It has been tested on macOS only, and it is not on the Chrome Web Store yet. To try it, download the `asterize-beta` zip file from the [latest release](https://github.com/sanghyeokk-lee/asterize/releases/latest), unzip it, and load the `asterize-beta` folder at `chrome://extensions` with **Developer mode** on.
 
 Send feedback to [asterize.ai@gmail.com](mailto:asterize.ai@gmail.com).
 
 The code was written with Anthropic's Claude Code.
 
-Asterize is not affiliated with or endorsed by OpenAI, YouTube or Google. The code is released under the [MIT License](LICENSE).
+Asterize is not affiliated with or endorsed by OpenAI, YouTube or Google. The code is released under the [MIT License](LICENSE), which does not cover the ChatGPT logo files in `extension`.

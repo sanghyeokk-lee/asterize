@@ -18,7 +18,18 @@ small { font-size: 13px; }
 .big { display: block; width: 100%; min-height: 56px; padding: 16px 20px 14px; border-radius: 16px; background: var(--key); color: #191c20; font-size: 17px; font-weight: 700; text-align: center; text-decoration: none; }
 .big.soft { background: var(--soft); color: var(--ink); }
 .big.ink { background: var(--ink); color: var(--bg); }
+.big.chatgpt { display: flex; align-items: center; justify-content: center; gap: 12px; background: #000; color: #fff; }
 .big:disabled { background: var(--off); color: var(--edge); cursor: default; }
+.chatgpt::before { content: url(chatgpt-black.svg); flex: none; line-height: 0; }
+.big.chatgpt::before { content: url(chatgpt-white.svg); margin-bottom: 4px; }
+@media (prefers-color-scheme: dark) {
+  .big.chatgpt { background: #fff; color: #000; }
+  .chatgpt::before { content: url(chatgpt-white.svg); }
+  .big.chatgpt::before { content: url(chatgpt-black.svg); }
+}
+.pair small { font-weight: 600; opacity: .72; }
+:is(h1, h2) .pair small { display: block; color: var(--sub); letter-spacing: 0; line-height: 1.5; opacity: 1; }
+h1 .pair small { font-size: 15px; }
 .quiet { padding: 8px 12px; border-radius: 12px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
 .quiet:hover { color: var(--ink); }
 
@@ -59,9 +70,17 @@ progress::-webkit-progress-value { border-radius: 4px; background: var(--key); }
 div.line { align-items: flex-start; }
 section :is(button, a).line:hover { background: var(--soft); }
 section :is(button, a).line:not([role])::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border: solid var(--sub); border-width: 2px 2px 0 0; border-radius: 1px; transform: rotate(45deg); }
+.usage { gap: 8px; }
+.usage::before { margin: 0 9.5px 0 3.5px; }
+.usage b { font-size: 15px; letter-spacing: -.03em; }
+.usage span:first-child b { font-weight: 500; }
+.usage span + span { flex: none; text-align: right; }
+#screen[data-page="model"] section { padding: 0 8px; background: none; }
 [data-page="account"] button.line::after { display: none; }
 .trouble { padding: 12px !important; }
 .trouble h2 { font-size: 17px; }
+.trouble h2.chatgpt { display: flex; gap: 10px; margin-bottom: 4px; }
+.trouble h2.chatgpt::before { margin-top: 2px; }
 .trouble .sub { padding: 0 12px 16px; }
 .trouble .big + .big { margin-top: 8px; }
 

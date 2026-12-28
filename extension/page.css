@@ -16,7 +16,8 @@ figure { margin-top: 12px; padding: 24px; border-radius: 24px; background: var(-
 figure > div { margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; font-size: 15px; }
 .side { max-width: 300px; padding: 16px 18px; }
 .fake { display: inline-block; margin-top: 10px; padding: 6px 16px; border-radius: 10px; background: var(--key); color: #0d0d0d; font-weight: 700; }
-.fake.dark { background: #0d0d0d; color: #fff; box-shadow: 0 0 0 1px var(--line); }
+.fake.dark { display: inline-flex; align-items: center; gap: 8px; background: #000; color: #fff; box-shadow: 0 0 0 1px var(--line); }
+.fake.dark::before { content: url(chatgpt-white.svg); line-height: 0; }
 .bar2 { display: flex; align-items: center; justify-content: flex-end; gap: 22px; max-width: 460px; height: 52px; padding: 0 22px; background: #111; color: #bbb; font-weight: 700; }
 .bar2 span:first-child { margin-right: auto; }
 .bar2 em { display: flex; padding: 5px 7px; font-style: normal; color: #fff; box-shadow: 0 0 0 2.5px var(--key); border-radius: 5px; }

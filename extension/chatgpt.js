@@ -12,7 +12,7 @@ const chatgpt = (() => {
   const PROBLEMS = {
     login: '서비스를 이용하려면 로그인해 주십시오.',
     plan: '이 계정으로는 이용할 수 없습니다. Plus 또는 Pro를 구독 중인지 확인하고, 승인할 때 구독 사용을 허용해 주십시오.',
-    limit: 'ChatGPT 사용 한도에 도달했습니다. ChatGPT 설정에서 사용량을 확인해 주십시오.',
+    limit: 'ChatGPT 사용 한도에 도달했습니다. ChatGPT 설정에서 구독과 Asterize의 한도를 확인해 주십시오.',
   };
   const CODES = {
     subscription_sharing_usage_limit_exceeded: 'limit',

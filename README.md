@@ -36,7 +36,7 @@ It has no server of its own. [Read the English summary.](README.en.md)
 
 Chrome 웹 스토어에는 아직 올리지 않았습니다. 지금은 압축 파일을 내려받아 직접 설치합니다.
 
-1. [최신 배포판](https://github.com/sanghyeokk-lee/asterize/releases/latest)에서 `asterize-beta.zip`을 내려받습니다. `Source code`라고 적힌 파일이 아닙니다.
+1. [최신 배포판](https://github.com/sanghyeokk-lee/asterize/releases/latest)에서 `asterize-beta`로 시작하는 압축 파일을 내려받습니다. `Source code`라고 적힌 파일이 아닙니다.
 2. 압축을 풉니다. 나온 `asterize-beta` 폴더를 문서 폴더처럼 계속 보관할 위치로 이동합니다. 설치한 뒤에 이 폴더를 이동하거나 삭제하면 작동하지 않습니다.
 3. Chrome 주소창에 `chrome://extensions`를 입력하고, 오른쪽 위의 **개발자 모드**를 켭니다.
 4. **압축해제된 확장 프로그램을 로드합니다**를 누르고 `asterize-beta` 폴더를 선택합니다.
@@ -44,7 +44,7 @@ Chrome 웹 스토어에는 아직 올리지 않았습니다. 지금은 압축 �
 
 ### 새 버전으로 바꾸기
 
-1. 새 `asterize-beta.zip`을 내려받아 압축을 풉니다.
+1. 새 압축 파일을 내려받아 압축을 풉니다.
 2. 사용하던 `asterize-beta` 폴더를 삭제하고, 같은 위치에 같은 이름으로 새 폴더를 둡니다. 위치나 이름이 달라지면 Chrome이 다른 확장 프로그램으로 보아 설정이 이어지지 않습니다.
 3. `chrome://extensions`에서 Asterize Beta의 새로고침 단추를 누르고, 다시 로그인합니다. 설정은 그대로 남습니다.
 
@@ -92,7 +92,7 @@ Asterize는 자체 서버를 운영하지 않습니다. 개발자는 이용자�
 ## 고지와 라이선스
 
 - Asterize는 OpenAI, YouTube, Google의 공식 서비스가 아닙니다. 
-- ChatGPT는 OpenAI의 상표이고, YouTube와 Chrome은 Google의 상표입니다.
+- ChatGPT는 OpenAI의 상표이고, YouTube와 Chrome은 Google의 상표입니다. `extension`에 있는 ChatGPT 로고 파일에는 MIT 라이선스가 적용되지 않습니다.
 - 코드는 Anthropic의 Claude Code를 이용해 작성했습니다.
 
 [MIT License](LICENSE). 
