@@ -4,6 +4,8 @@
 
 Asterize is a Chrome extension for Korean speakers who study with English videos on YouTube. It adds Korean subtitles to the video and explains difficult terms. The interface is in Korean.
 
+**[Website (in Korean)](https://sanghyeokk-lee.github.io/asterize/)** · **[Download the latest release](https://github.com/sanghyeokk-lee/asterize/releases/latest)**
+
 ![Korean subtitles on an English lecture, with a small star explaining the term "KV cache"](store/1-footnote.png)
 
 ## What it does
