@@ -111,6 +111,17 @@ main .scene .say { max-width: 25em; }
 .level .scene { --line: 1.25; --note: 1.2; min-height: 386px; background-image: url(podcast.svg); }
 [hidden] { display: none !important; }
 
+.channels { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 72px; }
+.channels ul { grid-area: 1 / 2 / span 2; color: var(--sub); font-size: 16px; }
+.channels b { color: var(--ink); font-size: 18px; }
+.channels .line { padding: 16px 0; border-top: 1px solid var(--line); border-radius: 0; }
+.channels .line:hover { background: none; }
+.channels .line:hover b { text-decoration: underline; }
+.channels .small { margin-top: 16px; }
+.channels .voice { display: grid; grid-template-columns: auto 72px; justify-content: start; align-items: center; align-self: end; gap: 20px; }
+.channels .voice p { background: var(--card); }
+.channels .voice p::after { border-left-color: var(--card); }
+
 .install h3 { margin: 44px 0 16px; }
 .install .three { font-size: 16px; }
 .install ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; counter-reset: step; font-size: 16px; }
@@ -135,7 +146,8 @@ footer a { display: inline-block; margin-right: 24px; }
   h1 { font-size: clamp(32px, 7vw, 54px); }
   h2 { font-size: 28px; }
   .top nav { gap: 16px; }
-  .hero, .level, .last { grid-template-columns: 1fr; gap: 40px; }
+  .hero, .level, .channels, .last { grid-template-columns: 1fr; gap: 40px; }
+  .channels ul { grid-area: auto; }
   .install ol { grid-template-columns: 1fr; }
   #why { display: block; }
   .story .scene small { position: static; }
