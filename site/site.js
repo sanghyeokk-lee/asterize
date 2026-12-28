@@ -31,6 +31,14 @@ for (const part of stage.querySelectorAll('.ask, .foot .try')) part.addEventList
   think('asking', 'answered');
 });
 
+const page = document.documentElement;
+document.querySelector('.mode').addEventListener('click', () => {
+  const device = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const mode = (page.style.colorScheme || device) === 'dark' ? 'light' : 'dark';
+  page.style.colorScheme = mode;
+  localStorage.setItem('asterize-theme', mode);
+});
+
 const bar = document.querySelector('.grades'), guide = document.querySelector('.guide');
 guide.addEventListener('click', () => bar.children[1].click());
 bar.addEventListener('click', ({ target }) => {

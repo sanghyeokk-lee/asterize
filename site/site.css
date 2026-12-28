@@ -1,4 +1,8 @@
-:root { --color: #ffd84a; --shade: .72; }
+:root {
+  --color: #ffd84a; --shade: .72;
+  --bg: light-dark(#f2f4f6, #101113); --card: light-dark(#fff, #1c1e22); --soft: light-dark(#eceff2, #2a2d32); --line: light-dark(#dde1e6, #3a3e45);
+  --ink: light-dark(#191c20, #f5f6f7); --sub: light-dark(#626a75, #989fa9); --thumb: light-dark(#fff, #4b515a);
+}
 html { scroll-padding-top: 32px; }
 body { font-size: 17px; line-height: 1.7; }
 main, .top, footer { max-width: 1328px; margin: 0 auto; padding: 0 40px; }
@@ -15,9 +19,14 @@ i { color: var(--color); font-style: normal; font-weight: 800; }
 .top { display: flex; align-items: center; justify-content: space-between; height: 72px; white-space: nowrap; }
 .logo { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
 .logo small { padding: 1px 9px; border-radius: 12px; background: var(--soft); color: var(--sub); font-weight: 700; letter-spacing: 0; }
-.top nav { display: flex; gap: 32px; font-size: 15px; font-weight: 600; }
+.top nav { display: flex; align-items: center; gap: 32px; font-size: 15px; font-weight: 600; }
 .top nav a { color: var(--sub); text-decoration: none; }
 .top nav a:hover { color: var(--ink); }
+.mode { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 -10px; color: var(--sub); }
+.mode:hover { color: var(--ink); }
+.mode svg { width: 22px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.moon { stroke: light-dark(currentColor, transparent); }
+.sun { stroke: light-dark(transparent, currentColor); }
 
 .hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 56px; align-items: center; padding-top: 40px; }
 h1 { font-size: clamp(42px, 3.5vw, 50px); line-height: 1.28; letter-spacing: -.045em; text-wrap: wrap; }
@@ -178,6 +187,10 @@ footer a { display: inline-block; margin-right: 24px; }
   .hello, .help { gap: 14px; }
   .help h2 { padding: 12px 20px; font-size: 19px; }
   .hello p { font-size: 16px; }
+}
+@media (max-width: 359px) {
+  .logo { gap: 4px; }
+  .top nav { gap: 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
