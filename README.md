@@ -26,7 +26,7 @@ It has no server of its own. [Read the English summary.](README.en.md)
 
 ## 필요한 것
 
-- **컴퓨터용 Chrome 120 이상.** macOS에서만 확인했습니다. Windows에서는 아직 확인하지 못했습니다.
+- **컴퓨터용 Chrome 120 이상.** macOS와 Windows에서 작동을 확인했습니다.
 - **ChatGPT Plus 또는 Pro 구독.** 무료 계정으로는 이용할 수 없습니다. 번역하고 설명한 만큼 구독 사용량이 차감됩니다. API 키는 필요 없습니다.
 - **영어 자막이 있는 YouTube 영상.** 자동 생성 자막도 지원합니다.
 
