@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Asterize Beta",
-  "version": "0.40.0",
+  "version": "0.40.1",
   "description": "유튜브 영어 자막을 내 ChatGPT 구독으로 번역하고, 어려운 용어를 내 수준에 맞게 설명합니다.",
   "icons": {
     "16": "icon16.png",

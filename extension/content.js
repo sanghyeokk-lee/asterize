@@ -273,6 +273,7 @@ function playOrPause(v) {
   else v.pause();
 }
 
+const NAME = chrome.runtime.getManifest().name;
 function button() {
   const bar = document.querySelector('#movie_player .ytp-right-controls');
   if (!bar) return;
@@ -280,7 +281,7 @@ function button() {
   if (!b) {
     b = el('button', 'ytp-button', logo());
     b.id = 'asterize-btn';
-    b.setAttribute('aria-label', `${chrome.runtime.getManifest().name} 한국어 자막`);
+    b.setAttribute('aria-label', `${NAME} 한국어 자막`);
     b.addEventListener('click', (e) => {
       if (!e.isTrusted) return;
       if (s && alive()) stop();

@@ -143,9 +143,8 @@ const PAGES = {
     el('details', '',
       el('summary', '', '자세히 보기'),
       el('ul', '',
-        ...account.items.map((x) => el('li', '', x)),
-        el('li', '', link('', '개인정보 처리방침', 'privacy.html')))),
-    bottom(big('동의하고 시작', () => tell('agree'))),
+        ...account.items.map((x) => el('li', '', x)))),
+    bottom(big('동의하고 시작', () => tell('agree')), link('quiet', '개인정보 처리방침', 'privacy.html')),
   ],
   login: () => [
     aster(), ...title('ChatGPT 로그인', '내 ChatGPT 구독(Plus, Pro)으로 번역하며, Asterize 이용료는 없습니다. 비밀번호는 OpenAI 페이지에서만 입력합니다.'),
@@ -394,7 +393,6 @@ function fields() {
 }
 function essay() {
   const text = Object.assign(el('textarea', '', me.more), {
-    id: 'more',
     placeholder: '예: 데이터 분석가 준비 중. 수식은 말로 풀어서 설명해 주십시오.',
     ariaLabel: ASK.more.name,
     maxLength: 700,

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="page.css">
 <main>
   <h1>개인정보 처리방침</h1>
-  <p>2026년 12월 27일부 적용 · <a href="#en">English</a></p>
+  <p>2026년 12월 29일부 적용 · <a href="#en">English</a></p>
 
   <section>
     <h2>요약</h2>
@@ -38,12 +38,13 @@
       <li>입력한 질문(최대 300자)</li>
       <li>질문하기 전에 표시된 설명과, 그 설명 창에서 주고받은 질문과 답변</li>
     </ul>
-    <p>로그인할 때는 OpenAI가 Asterize에 발급한 번호와 이 브라우저를 구별하는 임의의 번호를 함께 전송합니다. 다시 로그인할 때는 같은 계정이 선택되도록 최근 로그인한 이메일도 전송합니다. 전송된 정보의 처리는 <a href="https://openai.com/policies/privacy-policy/">OpenAI의 개인정보 처리방침</a>과 이용자의 ChatGPT 설정을 따릅니다. 번역과 설명을 요청할 때는 응답을 OpenAI에 보관하지 않도록 요청하는 설정(<code>store: false</code>)을 함께 전송합니다.</p>
+    <p>로그인할 때는 OpenAI가 Asterize에 발급한 번호와 이 브라우저를 구별하는 임의의 번호를 함께 전송합니다. 다시 로그인할 때는 같은 계정이 선택되도록 최근 로그인한 이메일도 전송합니다. 전송된 정보의 처리는 <a href="https://openai.com/policies/privacy-policy/">OpenAI의 개인정보 처리방침</a>과 이용자의 ChatGPT 설정을 따릅니다. 번역과 설명을 요청할 때는 응답을 OpenAI에 보관하지 않도록 요청하는 설정(<code>store: false</code>)을 함께 전송합니다. 이 설정은 모델 학습에 이용하지 않도록 요청하는 설정이 아닙니다. 전송된 정보가 학습에 이용되는지는 OpenAI의 정책과 ChatGPT의 데이터 제어 설정에 따릅니다.</p>
+    <p>한국에서 이용하시는 경우 정보를 받는 곳은 미국의 OpenAI OpCo, L.L.C.입니다. 자세한 내용은 <a href="https://openai.com/ko-KR/policies/kr-privacy-policy-addendum/">OpenAI의 한국 개인정보 처리방침 부록</a>에서 확인하실 수 있습니다.</p>
   </section>
 
   <section>
     <h2>OpenAI에서 받는 정보</h2>
-    <p>로그인하면 이메일, 이름, 접근 권한(토큰)을 받습니다. 이메일은 연결된 계정을 표시하는 데 이용하며, 이름은 저장하지 않습니다. 비밀번호는 OpenAI 페이지에서만 입력합니다. Asterize는 비밀번호와 ChatGPT의 대화 내용을 볼 수 없습니다.</p>
+    <p>로그인하면 이메일, 이름, 계정 번호, 접근 권한(토큰)을 받습니다. 이메일은 연결된 계정을 표시하는 데 이용하며, 이름은 저장하지 않습니다. 비밀번호는 OpenAI 페이지에서만 입력합니다. Asterize는 비밀번호와 ChatGPT의 대화 내용을 볼 수 없습니다.</p>
   </section>
 
   <section>
@@ -51,33 +52,33 @@
     <ul>
       <li><b>저장하지 않는 정보:</b> 더 자세한 설명을 요청할 때 전송한 영상 화면</li>
       <li><b>설명 창을 닫으면 삭제되는 정보:</b> 애스터에게 입력한 질문과 답변</li>
-      <li><b>페이지를 닫으면 삭제되는 정보:</b> 애스터의 자세한 설명</li>
-      <li><b>Chrome을 종료하면 삭제되는 정보:</b> 로그인 정보(토큰), 번역한 자막, 영상별 메모</li>
-      <li><b>Chrome에 계속 저장되는 정보:</b> 이메일, 계정과 이 브라우저를 구별하는 번호, 나에 대해 선택하거나 입력한 내용, 선택한 모델, 자막의 위치, 애스터의 위치와 단축키, 애스터의 표시 여부, 글자 크기, 자막 배경과 각주 색, 동의 여부와 안내 확인 여부, 새로고침한 뒤 자막을 이어서 켜는 데 이용하는 임의의 값. 어떤 영상을 번역했는지는 저장하지 않습니다.</li>
+      <li><b>페이지를 닫거나 새로고침하면 삭제되는 정보:</b> 애스터의 자세한 설명, 유튜브가 불러온 영어 자막의 사본. 자막의 사본은 번역을 바로 시작할 수 있도록 페이지의 메모리에만 보관하며, 동의하시기 전이나 Asterize를 켜지 않은 영상에서도 보관합니다.</li>
+      <li><b>Chrome을 종료하면 삭제되는 정보:</b> 로그인 정보(토큰), 번역한 자막과 영상별 메모(어느 영상의 것인지 구별하는 영상 번호 포함)</li>
+      <li><b>Chrome에 계속 저장되는 정보:</b> 이메일, 계정과 이 브라우저를 구별하는 번호, OpenAI가 Asterize에 발급한 번호, 나에 대해 선택하거나 입력한 내용, 선택한 모델, 자막의 위치, 애스터의 위치와 단축키, 애스터의 표시 여부, 글자 크기, 자막 배경과 각주 색, 동의 여부와 안내 확인 여부, 새로고침한 뒤 자막을 이어서 켜는 데 이용하는 임의의 값. 어떤 영상을 번역했는지는 Chrome을 종료하면 Asterize에 남지 않습니다.</li>
     </ul>
     <p>위의 정보는 이용자의 Chrome에만 저장됩니다. 로그아웃하면 로그인 정보는 즉시 삭제되며, 이메일과 번호는 다음 로그인을 위해 보관됩니다. Chrome에서 Asterize를 삭제하면 위의 정보가 모두 삭제됩니다.</p>
     <p>로그인할 때 열린 OpenAI 페이지와 로그인 후 돌아온 주소는 다른 웹페이지와 마찬가지로 Chrome의 방문 기록에 남습니다. 이 주소에는 일회용 승인 번호와 최근 로그인한 이메일이 포함될 수 있습니다. 승인 번호만으로는 로그인할 수 없으며, 원하시면 방문 기록에서 삭제하실 수 있습니다.</p>
-    <p>Asterize를 켜지 않은 영상의 자막과 화면은 저장하거나 전송하지 않습니다. OpenAI와의 연결은 사이드 패널의 로그아웃이나 ChatGPT 설정에서 해제하실 수 있습니다.</p>
+    <p>Asterize를 켜지 않은 영상의 자막은 위의 사본 외에는 저장하지 않으며, 전송하지 않습니다. 그런 영상의 화면도 저장하거나 전송하지 않습니다. OpenAI와의 연결은 사이드 패널의 로그아웃이나 ChatGPT 설정에서 해제하실 수 있습니다.</p>
   </section>
 
   <section>
     <h2>동의와 변경 안내</h2>
-    <p>처음 이용하실 때 사이드 패널에서 동의를 받으며, 동의하시기 전에는 어떤 정보도 전송하지 않습니다. 처리하는 정보가 변경되면 이 방침을 수정하고 사이드 패널에서 다시 동의를 받습니다.</p>
+    <p>처음 이용하실 때 사이드 패널에서 동의를 받으며, 동의하시기 전에는 Asterize가 어떤 정보도 전송하지 않습니다. 처리하는 정보가 변경되면 이 방침을 수정하고 사이드 패널에서 다시 동의를 받습니다.</p>
     <p>Google API에서 받은 정보는 제한적 사용(Limited Use) 요건을 포함한 Chrome 웹 스토어 사용자 데이터 정책에 따라 이용합니다.</p>
   </section>
 
   <section>
     <h2>문의</h2>
-    <p id="contact">의견과 문의는 <a href="mailto:asterize.ai@gmail.com">asterize.ai@gmail.com</a>으로 보내 주십시오.</p>
+    <p>의견과 문의는 <a href="mailto:asterize.ai@gmail.com">asterize.ai@gmail.com</a>으로 보내 주십시오.</p>
     <p>사이드 패널의 '의견 보내기'를 누르면 메일 앱이 열리고, 제목에 Asterize의 버전만 입력됩니다. 직접 보내시기 전에는 어떤 정보도 전송되지 않습니다. 보내 주신 이메일의 주소와 내용은 답변과 Asterize 개선에만 이용합니다. 삭제를 요청하시면 최대한 빠른 시일 내에 삭제하겠습니다.</p>
   </section>
 
   <section id="en" lang="en">
     <h2>English</h2>
-    <p>Effective December 27, 2026. Asterize has no server, and its developer receives no data unless you send an email. There are no ads, no analytics and no sale of data.</p>
-    <p><b>Sent to OpenAI,</b> only for videos where you turn Asterize on with its button or its shortcut key (A at first), and only after you agree in the side panel: the English caption lines with a little context (the three lines before and terms already explained or named), the video's title, channel and the first part of its description, and what you chose or wrote about yourself in the side panel. <b>For context,</b> all English captions of the video, including parts you have not watched, are sent along (up to 100,000 characters). For a long video this happens only while Asterize is starting. OpenAI turns the captions into a short note on the topic and the names, and that note goes with each later request instead. <b>Only when you press the star on the video, its speech bubble, an underlined term or the shortcut key while Asterize is on,</b> Asterize pauses the video and also sends one picture of the paused frame, the English captions from one minute before to 30 seconds after it, and the term to explain with its footnote. <b>Only when you send a question</b> from the field below an explanation, Asterize sends the same data again together with your question (up to 300 characters), the explanation, and the earlier questions and answers from the same bubble. If the star is turned off, the shortcut key turns it back on and sends the data for an explanation. The picture shows whatever is in the video at that moment. It does not include the subtitles drawn on top or any other part of the page. Signing in also sends the client number that OpenAI issued, a random number for this copy of Chrome and, when you sign in again, your last email address. Requests are sent with <code>store: false</code>. OpenAI handles the data under its own <a href="https://openai.com/policies/privacy-policy/">privacy policy</a> and your ChatGPT settings.</p>
-    <p><b>Received from OpenAI:</b> your email address, your name and access tokens. The email is shown so you know which account is connected. The name is not stored. Asterize never sees your password or your ChatGPT conversations.</p>
-    <p><b>Never kept:</b> the picture of the paused frame. <b>Kept only until the explanation is closed:</b> your questions and the answers. <b>Kept only until the page closes:</b> the longer explanations. <b>Kept only until Chrome closes:</b> the tokens, the translations and the short note on each video. <b>Kept in Chrome on this computer:</b> your email, your OpenAI account number, the two numbers above, what you chose or wrote about yourself, the chosen model, the positions of the subtitles and the star, the star's shortcut key and whether it is turned off, the text sizes, the subtitle background and the footnote color, marks that you agreed and saw a notice, and a random value used to resume subtitles after a refresh. No list of the videos you translated is kept. Signing out deletes the tokens and keeps your email and the numbers for the next sign-in. Removing the extension deletes all of it. As with any page, the sign-in addresses stay in Chrome's history. They can contain your last email and a one-time code that is not enough to sign in. Captions and frames of videos where Asterize is off are neither stored nor sent. You can disconnect in the side panel or in ChatGPT settings.</p>
+    <p>Effective December 29, 2026. Asterize has no server, and its developer receives no data unless you send an email. There are no ads, no analytics and no sale of data.</p>
+    <p><b>Sent to OpenAI,</b> only for videos where you turn Asterize on with its button or its shortcut key (A at first), and only after you agree in the side panel: the English caption lines with a little context (the three lines before and terms already explained or named), the video's title, channel and the first part of its description, and what you chose or wrote about yourself in the side panel. <b>For context,</b> all English captions of the video, including parts you have not watched, are sent along (up to 100,000 characters). For a long video this happens only while Asterize is starting. OpenAI turns the captions into a short note on the topic and the names, and that note goes with each later request instead. <b>Only when you press the star on the video, its speech bubble, an underlined term or the shortcut key while Asterize is on,</b> Asterize pauses the video and also sends one picture of the paused frame, the English captions from one minute before to 30 seconds after it, and the term to explain with its footnote. <b>Only when you send a question</b> from the field below an explanation, Asterize sends the same data again together with your question (up to 300 characters), the explanation, and the earlier questions and answers from the same bubble. If the star is turned off, the shortcut key turns it back on and sends the data for an explanation. The picture shows whatever is in the video at that moment. It does not include the subtitles drawn on top or any other part of the page. Signing in also sends the client number that OpenAI issued, a random number for this copy of Chrome and, when you sign in again, your last email address. Requests are sent with <code>store: false</code>, which asks OpenAI not to keep the response. It is not a request to keep the data out of model training. That depends on OpenAI's policy and the data controls in your ChatGPT settings. For users in South Korea, the recipient is OpenAI OpCo, L.L.C. in the United States. OpenAI handles the data under its own <a href="https://openai.com/policies/privacy-policy/">privacy policy</a> and your ChatGPT settings.</p>
+    <p><b>Received from OpenAI:</b> your email address, your name, your OpenAI account number and access tokens. The email is shown so you know which account is connected. The name is not stored. Asterize never sees your password or your ChatGPT conversations.</p>
+    <p><b>Never kept:</b> the picture of the paused frame. <b>Kept only until the explanation is closed:</b> your questions and the answers. <b>Kept only until the page closes or reloads:</b> the longer explanations, and a copy of the English captions that YouTube loads. That copy stays in the page's memory so that translation can start at once. It is made even before you agree and for videos where Asterize is off. <b>Kept only until Chrome closes:</b> the tokens, the translations and the short note on each video, stored under the video's ID. <b>Kept in Chrome on this computer:</b> your email, your OpenAI account number, the two numbers above, what you chose or wrote about yourself, the chosen model, the positions of the subtitles and the star, the star's shortcut key and whether it is turned off, the text sizes, the subtitle background and the footnote color, marks that you agreed and saw a notice, and a random value used to resume subtitles after a refresh. After Chrome closes, Asterize keeps no list of the videos you translated. Signing out deletes the tokens and keeps your email and the numbers for the next sign-in. Removing the extension deletes all of it. As with any page, the sign-in addresses stay in Chrome's history. They can contain your last email and a one-time code that is not enough to sign in. For videos where Asterize is off, captions are not stored beyond that copy and are never sent, and frames are neither stored nor sent. You can disconnect in the side panel or in ChatGPT settings.</p>
     <p>If what we handle changes, we will update this page and ask for your consent again. The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
     <p><b>Contact:</b> <a href="mailto:asterize.ai@gmail.com">asterize.ai@gmail.com</a>. The feedback button in the side panel opens your mail program with only the Asterize version in the subject. Nothing is sent until you send it. Your address and message are used only to reply and to improve Asterize. If you ask us to delete them, we will do so as soon as possible.</p>
   </section>

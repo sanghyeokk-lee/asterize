@@ -269,7 +269,11 @@ const chatgpt = (() => {
     try {
       return await send(url, { token: renewed, ...more });
     } catch (x) {
-      throw x.status === 401 ? refused('login') : x;
+      if (x.status !== 401) throw x;
+      await alone(async () => {
+        if ((await tokens()).access_token === renewed) await session.remove('chatgpt');
+      });
+      throw refused('login');
     }
   }
 
@@ -296,7 +300,8 @@ const chatgpt = (() => {
       return { state: 'ready', email, models: listed.map((m) => ({ id: m.slug, name: m.display_name || m.slug })) };
     } catch (x) {
       const why = trouble(x, { text: 'ChatGPT에 연결하지 못했습니다. 인터넷 연결을 확인해 주십시오.' });
-      return { state: why.stop ? why.error : 'offline', text: why.text, ...(x.refused && email && { last: email }) };
+      const text = why.text.replace('번역에 실패했습니다', 'ChatGPT에 연결하지 못했습니다');
+      return { state: why.stop ? why.error : 'offline', text, ...(x.refused && email && { last: email }) };
     }
   }
 
@@ -339,7 +344,7 @@ const chatgpt = (() => {
       store: false,
       stream: true,
     };
-    const slow = { error: 'slow', text: 'ChatGPT 응답이 중간에 끊겼습니다.' };
+    const slow = { error: 'slow', text: 'ChatGPT 응답을 받지 못했습니다.' };
     let text = '';
     try {
       for await (const e of eventsOf(body)) {
