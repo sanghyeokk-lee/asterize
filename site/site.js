@@ -49,21 +49,6 @@ bar.addEventListener('click', ({ target }) => {
   for (const part of all('[data-for]')) part.hidden = part.dataset.for !== level;
 });
 
-const download = document.querySelector('.download');
-fetch('https://api.github.com/repos/sanghyeokk-lee/asterize/releases/latest')
-  .then((answer) => answer.json())
-  .then(({ assets }) => { download.href = assets[0].browser_download_url; })
-  .catch(() => {});
-
-const copy = document.querySelector('.copy');
-copy.addEventListener('click', async () => {
-  // Chrome blocks links from web pages to chrome:// addresses.
-  await navigator.clipboard.writeText('chrome://extensions');
-  copy.textContent = '복사했습니다';
-  await rest(2000);
-  copy.textContent = '주소 복사';
-});
-
 addEventListener('pointermove', (e) => {
   for (const aster of all('.aster')) {
     const box = aster.getBoundingClientRect();

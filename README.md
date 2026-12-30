@@ -9,7 +9,7 @@ It has no server of its own. [Read the English summary.](README.en.md)
 유튜브의 영어 자막을 한국어로 번역해 영상 위에 보여 주고, 어려운 용어를 설명하는 크롬 확장 프로그램입니다. 좋은 강의와 대담은 대부분 영어로 되어 있어서, 원본을 한국어로 보며 공부하려고 만들었습니다.
 
 - **[소개 페이지](https://sanghyeokk-lee.github.io/asterize/)**
-- **[최신 배포판 받기](https://github.com/sanghyeokk-lee/asterize/releases/latest)**
+- **[Chrome 웹 스토어에서 설치](https://chromewebstore.google.com/detail/hnfaeicbepmdlikjdfahppgafoffgcfb)**
 
 지금은 베타 테스트 중입니다. 번역이 이상하거나 작동하지 않는 부분이 있으면 [알려 주십시오](#의견-보내기).
 
@@ -34,19 +34,19 @@ It has no server of its own. [Read the English summary.](README.en.md)
 
 ## 설치
 
-Chrome 웹 스토어에는 아직 올리지 않았습니다. 지금은 압축 파일을 내려받아 직접 설치합니다.
+1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hnfaeicbepmdlikjdfahppgafoffgcfb)를 열고 **Chrome에 추가**를 누릅니다. 베타 테스트 중이라 스토어 검색에는 나오지 않습니다.
+2. 처음 설정하기 페이지가 열리면 안내에 따라 동의하고 ChatGPT에 로그인합니다. 비밀번호는 OpenAI 페이지에서만 입력합니다.
+3. 설치하기 전에 열어 둔 YouTube 페이지는 새로고침합니다.
 
-1. [최신 배포판](https://github.com/sanghyeokk-lee/asterize/releases/latest)에서 `asterize-beta`로 시작하는 압축 파일을 내려받습니다. `Source code`라고 적힌 파일이 아닙니다.
-2. 압축을 풉니다. 나온 `asterize-beta` 폴더를 문서 폴더처럼 계속 보관할 위치로 이동합니다. 설치한 뒤에 이 폴더를 이동하거나 삭제하면 작동하지 않습니다.
-3. Chrome 주소창에 `chrome://extensions`를 입력하고, 오른쪽 위의 **개발자 모드**를 켭니다.
-4. **압축해제된 확장 프로그램을 로드합니다**를 누르고 `asterize-beta` 폴더를 선택합니다.
-5. 처음 설정하기 페이지가 열리면 안내에 따라 동의하고 ChatGPT에 로그인합니다. 비밀번호는 OpenAI 페이지에서만 입력합니다.
+새 버전이 나오면 Chrome이 자동으로 업데이트합니다.
 
-### 새 버전으로 바꾸기
+### 스토어판으로 바꾸기
 
-1. 새 압축 파일을 내려받아 압축을 풉니다.
-2. 사용하던 `asterize-beta` 폴더를 삭제하고, 같은 위치에 같은 이름으로 새 폴더를 둡니다. 위치나 이름이 달라지면 Chrome이 다른 확장 프로그램으로 보아 설정이 이어지지 않습니다.
-3. `chrome://extensions`에서 Asterize Beta의 새로고침 단추를 누르고, 다시 로그인합니다. 설정은 그대로 남습니다.
+압축 파일로 설치하신 분만 해당합니다. 압축 파일로 설치한 것은 자동으로 업데이트되지 않습니다.
+
+1. `chrome://extensions`에서 기존 Asterize Beta의 **삭제**를 누릅니다. 설정도 함께 삭제되므로, 필요하시면 미리 적어 두십시오.
+2. 위의 순서대로 스토어에서 설치하고, 로그인과 설정을 다시 합니다.
+3. 보관하던 `asterize-beta` 폴더를 삭제합니다.
 
 ## 사용 방법
 
