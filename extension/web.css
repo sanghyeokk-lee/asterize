@@ -1,0 +1,79 @@
+:root { --color: #ffd84a; --shade: .72; }
+@supports (color: light-dark(#fff, #000)) {
+  :root {
+    --bg: light-dark(#f2f4f6, #101113); --card: light-dark(#fff, #1c1e22); --soft: light-dark(#eceff2, #2a2d32); --line: light-dark(#dde1e6, #3a3e45);
+    --ink: light-dark(#191c20, #f5f6f7); --sub: light-dark(#626a75, #989fa9); --thumb: light-dark(#fff, #4b515a);
+  }
+}
+html { scroll-padding-top: 32px; }
+body { font-size: 17px; line-height: 1.7; }
+main, .top, footer { max-width: 1328px; margin: 0 auto; padding: 0 40px; }
+section { margin-top: 136px; }
+h2 { font-size: 36px; line-height: 1.35; letter-spacing: -.035em; }
+h3 { font-size: 18px; }
+.small { font-size: 14px; }
+ul, ol { padding: 0; list-style: none; }
+u { text-decoration: underline dotted var(--color); text-decoration-thickness: .09em; text-underline-offset: .18em; }
+i { color: var(--color); font-style: normal; font-weight: 800; }
+
+.top { display: flex; align-items: center; justify-content: space-between; height: 72px; white-space: nowrap; }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+.logo small { padding: 1px 9px; border-radius: 12px; background: var(--soft); color: var(--sub); font-weight: 700; letter-spacing: 0; }
+.top nav { display: flex; align-items: center; gap: 32px; font-size: 15px; font-weight: 600; }
+.top nav a { color: var(--sub); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+.mode { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 -10px; color: var(--sub); }
+.mode:hover { color: var(--ink); }
+.mode svg { width: 22px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.moon { stroke: light-dark(currentColor, transparent); }
+.sun { stroke: light-dark(transparent, currentColor); }
+[hidden] { display: none !important; }
+
+h1 { font-size: clamp(42px, 3.5vw, 50px); line-height: 1.28; letter-spacing: -.045em; text-wrap: wrap; }
+h1 + .sub { margin: 20px 0 32px; font-size: 18px; }
+.hello { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; }
+.hello .aster { display: block; width: 104px; height: 104px; }
+.hello p { padding: 12px 20px; background: var(--card); font-size: 18px; }
+.hello p::after { left: auto; right: 100%; border-color: transparent var(--card) transparent transparent; }
+.hello span, .hello b { display: inline-block; }
+
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; color: var(--sub); }
+.three b { display: block; margin-bottom: 2px; color: var(--ink); font-size: 18px; letter-spacing: -.02em; }
+
+main .scene { --shade: .85; padding: 20px 24px 36px; border-radius: 12px; background: url(podcast.svg) center / cover; }
+main .scene::before { background: linear-gradient(90deg, #f03 38%, rgba(255, 255, 255, .6) 0); }
+main .scene .say { max-width: 25em; }
+
+footer { margin-top: 120px; padding-bottom: 56px; }
+footer p:first-child { padding-top: 28px; border-top: 1px solid var(--line); margin-bottom: 14px; }
+footer p + p { margin-top: 6px; }
+footer a { display: inline-block; margin-right: 24px; }
+
+@media (max-width: 1219px) {
+  main, .top, footer { padding-inline: 24px; }
+  section { margin-top: 96px; }
+  h1 { font-size: clamp(32px, 7vw, 54px); }
+  h2 { font-size: 28px; }
+  .top nav { gap: 16px; }
+}
+@media (max-width: 719px) {
+  .three { grid-template-columns: 1fr; gap: 24px; }
+  .hello .aster { width: 72px; height: 72px; }
+  .hello { gap: 14px; }
+  .hello p { font-size: 16px; }
+}
+@media (max-width: 359px) {
+  .logo { gap: 4px; }
+  .top nav { gap: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hello > div { animation: roll 1s cubic-bezier(.2, .8, .3, 1.1) backwards; }
+  .hello p { animation: say .3s .9s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: 0 50%; }
+  .hello p span { animation: type .9s 1.1s steps(14) backwards; }
+  .hello br + span { animation-delay: 2.5s; }
+  .aster .eyes { animation-delay: var(--late); }
+  .voice .aster { animation-delay: var(--late), 0s; }
+}
+@keyframes roll { from { transform: translateX(-280px) rotate(-1turn); } }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

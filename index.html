@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ko">
 <meta charset="utf-8">
-<script>document.documentElement.style.colorScheme = localStorage.getItem('asterize-theme') || '';</script>
 <meta name="viewport" content="width=device-width">
 <title>Asterize Beta</title>
 <meta name="description" content="유튜브 영어 영상을 한국어로 번역하고, 어려운 용어도 설명해 주는 무료 Chrome 확장 프로그램입니다.">
@@ -10,7 +9,11 @@
 <meta property="og:image" content="https://sanghyeokk-lee.github.io/asterize/store/1-footnote.png">
 <link rel="icon" href="extension/icon128.png">
 <link rel="stylesheet" href="extension/panel.css">
+<link rel="stylesheet" href="extension/web.css">
 <link rel="stylesheet" href="site/site.css">
+<script defer src="extension/dom.js"></script>
+<script defer src="extension/web.js" blocking="render"></script>
+<script defer src="site/site.js"></script>
 
 <header class="top">
   <a class="logo" href="#top"><img src="extension/icon128.png" alt="" width="40" height="40">Asterize <small>Beta</small></a>
@@ -73,23 +76,7 @@
           <div class="foot" data-on="telling answered" hidden><b class="try" data-on="telling">👆 질문해 보세요!</b><span class="done">이어서 보기</span></div>
         </div>
         <button class="star" data-press aria-expanded="false" aria-label="애스터의 latency 설명 보기">
-          <svg class="aster" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <g class="arms">
-              <path d="M50 15v70M19.7 32.5l60.6 35M80.3 32.5L19.7 67.5" stroke="#0d0d0d" stroke-width="30"/><circle cx="50" cy="50" r="32" fill="#0d0d0d"/>
-              <path d="M50 15v70M19.7 32.5l60.6 35M80.3 32.5L19.7 67.5" stroke="var(--color)" stroke-width="22.5"/><circle cx="50" cy="50" r="28.5" fill="var(--color)"/>
-            </g>
-            <g class="face" stroke="#0d0d0d" stroke-width="4">
-              <g fill="#ff9d5c" stroke="none" opacity=".8"><ellipse cx="29.5" cy="57" rx="4.6" ry="3"/><ellipse cx="70.5" cy="57" rx="4.6" ry="3"/></g>
-              <g class="glasses"><g fill="#fff" fill-opacity=".6" stroke-width="3.2"><circle cx="37.5" cy="46.5" r="11"/><circle cx="62.5" cy="46.5" r="11"/></g><path d="M48.2 44.5q1.8-1.6 3.6 0M26.6 45l-5-2.5M73.4 45l5-2.5"/></g>
-              <g class="calm">
-                <g class="look"><g class="eyes" stroke="none"><g fill="#0d0d0d"><ellipse cx="38.5" cy="47" rx="5" ry="6.4"/><ellipse cx="61.5" cy="47" rx="5" ry="6.4"/></g><g fill="#fff"><circle cx="40.3" cy="44.5" r="1.9"/><circle cx="63.3" cy="44.5" r="1.9"/></g></g></g>
-                <path d="M44.5 58.5q5.5 5 11 0"/>
-              </g>
-              <g class="laugh"><path d="M33 49q5.5-7.5 11 0M56 49q5.5-7.5 11 0"/><g stroke="none"><path d="M41 55.5h18q0 13-9 13t-9-13z" fill="#0d0d0d"/><path d="M45 65q5-4 10 0-2 3.5-5 3.5t-5-3.5z" fill="#ff7a70"/></g></g>
-              <g class="wink"><g stroke="none"><ellipse cx="38.5" cy="47" rx="5" ry="6.4" fill="#0d0d0d"/><circle cx="40.3" cy="44.5" r="1.9" fill="#fff"/></g><path d="M56 48.5q5.5-6 11 0"/><path d="M49.5 60v5.5a4 4 0 0 0 8 0V59z" fill="#ff7a70" stroke-width="2.4"/><path d="M42.5 57.5q7.5 5.5 15 0"/></g>
-              <path class="mustache" d="M50 58c-5-4-14-2.5-19 8 7 2 15 1.5 19-3.5 4 5 12 5.5 19 3.5-5-10.5-14-12-19-8z" fill="#0d0d0d" stroke="none"/>
-            </g>
-          </svg>
+          <span class="aster"></span>
           <b class="try">눌러 보세요! 👇</b>
         </button>
         <p class="caption"><span>저희가 출시한 것은 이 모델이고, 이유는 <u data-press>latency</u>(지연 시간)<i>*</i>입니다.</span></p>
@@ -232,5 +219,4 @@
   <p>번역과 설명은 AI가 생성하므로 틀릴 수 있습니다. OpenAI, YouTube, Google의 공식 서비스가 아닙니다.</p>
   <p>코드는 Anthropic의 Claude Code를 이용해 작성했습니다.</p>
 </footer>
-<script src="site/site.js"></script>
 </html>
