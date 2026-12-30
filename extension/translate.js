@@ -29,11 +29,22 @@ function readLines(text, count) {
     const row = long.replace(/\s+/g, ' ').slice(0, 1000);
     const [, n, korean] = /^\s*(\d+)\s*\|\s*(.+)/.exec(row) || [];
     if (asked(n)) ko[n - 1] = korean.trim();
-    const [, k, term, meaning] = /^\s*(\d+)\s*\*\s*\|\s*([^|]+?)\s*\|\s*(.+)/.exec(row) || [];
-    if (!asked(k) || EVERYDAY.has(term.toLowerCase())) continue;
-    notes[k - 1].push([term.replace(/\s*(?<!\\)\([^)]*\)/g, ''), meaning.trim()]);
+    const [, k, note] = /^\s*(\d+)\s*\*\s*\|(.+)/.exec(row) || [];
+    if (!asked(k)) continue;
+    const [term, meaning] = splitNote(note);
+    if (term && meaning && !EVERYDAY.has(term.toLowerCase())) notes[k - 1].push([term, meaning]);
   }
-  return { ko, notes };
+  const isIn = (line, term) => line?.toLowerCase().includes(term.toLowerCase());
+  const fitted = notes.map((list, i) => list.map(([term, meaning]) => [isIn(ko[i], term) ? term : bare(term), meaning]));
+  return { ko, notes: fitted };
+}
+const bare = (term) => term.replace(/\s*(?<!\\)\([^()]*\)/g, '') || term;
+const isOpen = (text) => text.split(/[([{]/).length > text.split(/[)\]}]/).length;
+function splitNote(note) {
+  const bars = [...note.matchAll(/\|/g)].map((m) => m.index);
+  const at = bars.find((i) => !isOpen(note.slice(0, i))) ?? bars[0] ?? note.length;
+  const term = note.slice(0, at).replace(/\s*(?<!\\)\([^()]*[가-힣][^()]*\)/g, '');
+  return [term.trim(), note.slice(at + 1).trim()];
 }
 
 async function outlineVideo(msg, answer) {
@@ -57,10 +68,14 @@ async function explainMore(msg, answer) {
   let { scene } = msg;
   let [text, use] = await answer(msg.model, system, ask, scene);
   if (text === null && scene && !use.stop && use.error !== 'slow') {
-    scene = '';
-    [text, use] = await answer(msg.model, system, ask);
+    if (!use.passing) scene = '';
+    [text, use] = await answer(msg.model, system, ask, scene);
   }
   if (text === null) return { ...use, text: use.text.replace('번역에 실패', '설명에 실패') };
-  const more = text.replace(/^[ \t]*[-•*][ \t]+|\*\*|`/gm, '').trim();
+  const more = text
+    .replace(/^[ \t]*[-•*][ \t]+/gm, '')
+    .replace(/(?<![\w)\]*])\*\*(?=[^\s/])(.+?)(?<=[^\s/])\*\*(?![\w*])/g, '$1')
+    .replaceAll('`', '')
+    .trim();
   return more ? { more, seen: !!scene, use } : { error: 'empty', text: '설명을 받지 못했습니다.', use };
 }

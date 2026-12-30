@@ -34,6 +34,10 @@
     return res;
   };
 
+  function videoId() {
+    const { pathname, searchParams } = new URL(location.href);
+    return searchParams.get('v') || /^\/live\/([\w-]+)/.exec(pathname)?.[1];
+  }
   function englishTrack(p) {
     p.loadModule?.('captions');
     const list = p.getOption?.('captions', 'tracklist', { includeAsr: true }) || [];
@@ -70,7 +74,7 @@
     let told = false;
     while (live()) {
       const p = document.getElementById('movie_player');
-      if (new URL(location.href).searchParams.get('v') !== id) return;
+      if (videoId() !== id) return;
       const state = p?.getPlayerState?.() ?? -1;
       const waiting = state === -1 || state === 5;
       if (waiting && !told) {

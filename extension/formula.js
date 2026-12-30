@@ -1,4 +1,4 @@
-const FORMULA = /\$\$?([^\s$]|[^\s$][^$]*[^\s$])\$\$?(?!\d)/;
+const FORMULA = /\$\$?([^\s$]|[^\s$][^$]*[^\s$/:_=(-])\$\$?(?!\d)/;
 
 // LaTeX can change these with \gdef, so every call gets a new copy.
 const rules = () => ({
@@ -39,8 +39,11 @@ function letters(node) {
   const [a, b, c] = parts;
   switch (node.tagName) {
     case 'annotation': return '';
-    case 'mfrac': return `(${group(a)}/${group(b)})`;
+    case 'mfrac': return node.getAttribute('linethickness') ? `${a} ${b}` : `(${group(a)}/${group(b)})`;
     case 'msqrt': return `√${group(parts.join(''))}`;
+    case 'mroot': return `${small('^', b)}√${group(a)}`;
+    case 'mtable': return parts.join('; ');
+    case 'mtr': return parts.join(' ');
     case 'msup': return a + small('^', b);
     case 'msub': case 'munder': return a + small('_', b);
     case 'msubsup': case 'munderover': return a + small('_', b) + small('^', c);

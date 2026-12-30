@@ -19,6 +19,7 @@ const chatgpt = (() => {
     subscription_sharing_user_not_eligible: 'plan',
     subscription_sharing_invalid_user: 'login',
   };
+  const PASSING = ['server_error', 'rate_limit_exceeded', 'subscription_sharing_usage_unavailable'];
 
   const { local, session } = chrome.storage;
   const kept = async () => (await local.get('chatgpt')).chatgpt || {};
@@ -284,7 +285,8 @@ const chatgpt = (() => {
     if (CODES[code]) return problem(CODES[code]);
     // OpenAI says that sending these again does not help.
     const rejected = code === 'invalid_prompt' || [400, 403, 404].includes(status);
-    return { error: 'chatgpt', rejected, text: `번역에 실패했습니다${code ? `(${code})` : ''}.` };
+    const passing = PASSING.includes(code) || status === 429 || status >= 500;
+    return { error: 'chatgpt', rejected, passing, text: `번역에 실패했습니다${code ? `(${code})` : ''}.` };
   }
   function trouble(x, other) {
     if (x.refused) return problem(x.refused);
@@ -351,7 +353,10 @@ const chatgpt = (() => {
         if (e.type === 'response.output_text.delta') text += e.delta;
         if (text.length > LONGEST) return [text, { tokens: 0 }];
         if (e.type === 'response.completed') return [text, { tokens: e.response.usage?.total_tokens || 0 }];
-        if (['response.failed', 'response.incomplete', 'error'].includes(e.type)) {
+        if (e.type === 'response.incomplete') {
+          return [null, { ...problemOf(e.response?.incomplete_details?.reason), rejected: true }];
+        }
+        if (['response.failed', 'error'].includes(e.type)) {
           return [null, problemOf(e.response?.error?.code || e.code)];
         }
       }

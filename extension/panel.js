@@ -276,9 +276,9 @@ async function copyMail(b) {
   b.textContent = '복사 완료';
 }
 const NEWS = {
+  '0.42': '보고 있는 곳의 앞뒤 5분을 미리 번역',
+  '0.41': '라이브 다시보기(youtube.com/live 주소)에서도 자막 번역',
   '0.40': '번역 모델 화면에서 ChatGPT 사용량 관리로 바로 이동',
-  '0.39': '유튜브에서 자막을 켜는 방법을 첫 화면에 표시',
-  '0.38': '설명을 읽다가 궁금한 점을 애스터에게 바로 질문',
 };
 function news() {
   const { name, version } = chrome.runtime.getManifest();

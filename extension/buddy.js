@@ -99,10 +99,10 @@ buddy = (() => {
     }
     return kept.get(about.key);
   }
-  async function request({ note, lines, after }, talk) {
+  async function request({ note, lines, after, scene }, talk) {
     const ask = {
       type: 'explain', video: s.id, title: videoTitle(), info: s.info,
-      term: note?.[0], note: note?.[1], lines, after, talk, scene: frame(video()),
+      term: note?.[0], note: note?.[1], lines, after, talk, scene,
     };
     try {
       return await chrome.runtime.sendMessage(ask) || {};
@@ -184,6 +184,7 @@ buddy = (() => {
     const about = aboutNow(v.currentTime, picked);
     const resume = state.resume ?? !v.paused;
     v.pause();
+    about.scene = frame(v);
     think({ about, resume, talk: [] });
   }
   function askMore() {

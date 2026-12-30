@@ -1,4 +1,4 @@
-const AHEAD = 240;
+const AROUND = 300;
 const MANY = 240;
 const SOON = 20;
 const FIRST = 6;
@@ -6,18 +6,24 @@ const BATCH = 20;
 const SHORT = 60;
 const READING = 30;
 const WHOLE = 2;
+const PAUSE = 3;
 const NOTE = 8;
 const NOTES = 12;
 const MOST = 2;
 const TRIES = 3;
-const MAX_RUNNING = 2;
+const MAX_RUNNING = 8;
+const CAREFUL = 2;
+const URGENT = 2;
 const MAX_WAIT = 30;
 const BUSY = { read: '영어 자막을 읽는 중', translate: '한국어로 번역하는 중' };
 
 const player = () => document.getElementById('movie_player');
 const subs = () => document.getElementById('asterize-box');
 const video = () => player()?.querySelector('video');
-const videoId = () => new URL(location.href).searchParams.get('v');
+function videoId() {
+  const { pathname, searchParams } = new URL(location.href);
+  return searchParams.get('v') || /^\/live\/([\w-]+)/.exec(pathname)?.[1];
+}
 const videoTitle = () => document.title.replace(/ - YouTube$/, '').replace(/^\(\d+\) /, '');
 const fit = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 let s = null;
@@ -31,7 +37,7 @@ const lineSize = (height) => baseSize(height) * (view.line || 1);
 const noteSize = (height) => Math.max(13, baseSize(height) * 0.74) * (view.note || 1);
 const paint = () => document.documentElement.style.setProperty('--asterize-color', view.color ?? '');
 
-const marks = (t) => t.replace(/(^|\n)[^\S\n]*[-–—]\s+/g, '$1>> ').replace(/>>+/g, '>>').replace(/\s+/g, ' ').trim();
+const marks = (t) => t.replace(/(^|\n)[^\S\n]*[-–]\s+/g, '$1>> ').replace(/>>+/g, '>>').replace(/\s+/g, ' ').trim();
 function byTurn(line) {
   let read = 0;
   const time = () => line.a + (line.b - line.a) * read / line.t.length;
@@ -48,8 +54,10 @@ function linesOf(json) {
     a: e.tStartMs / 1000,
     b: (e.tStartMs + (e.dDurationMs || 0)) / 1000,
     t: marks(e.segs.map((x) => x.utf8).join('')),
-  }));
-  return lines.filter((l) => l.t).flatMap(byTurn);
+  })).filter((l) => l.t);
+  // An auto caption stays on the screen while the next one is spoken.
+  lines.forEach((l, i) => { l.b = Math.min(l.b, lines[i + 1]?.a ?? l.b); });
+  return lines.flatMap(byTurn);
 }
 function isWhole({ a, b, t }) {
   const words = t.split(' ').length;
@@ -61,7 +69,8 @@ function toSentences(json) {
   let open = false;
   for (const l of linesOf(json)) {
     const last = out.at(-1);
-    if (open && !l.t.startsWith('>>')) out[out.length - 1] = { a: last.a, b: l.b, t: `${last.t} ${l.t}` };
+    const goesOn = open && !l.t.startsWith('>>') && l.a - last.b < PAUSE;
+    if (goesOn) out[out.length - 1] = { a: last.a, b: l.b, t: `${last.t} ${l.t}` };
     else out.push(l);
     open = !isWhole(out.at(-1));
   }
@@ -80,9 +89,9 @@ function pairs(list) {
     const end = Math.min(u.b, list[i + 1]?.a ?? u.b);
     const reply = p && !p.two && u.t.startsWith('>>') && u.a - p.b < 1.5;
     const brief = reply && Math.min(u.a - p.a, end - u.a) < 1.8;
-    const both = reply && `${p.t} ${u.t}`;
+    const both = p && `${p.t} ${u.t}`;
     const fits = brief && end - p.a <= 7 && both.split(' ').length <= 26;
-    if (fits) out[out.length - 1] = { a: p.a, b: u.b, t: both, two: true };
+    if (fits || p?.a === u.a) out[out.length - 1] = { a: p.a, b: u.b, t: both, two: true };
     else out.push(u);
   });
   return out;
@@ -103,7 +112,7 @@ function brief(description) {
 
 const termKey = (n) => n[0].toLowerCase();
 function notesAt(i) {
-  const before = new Set(s.notes.slice(0, i).flat().map(termKey));
+  const before = new Set(s.notes.slice(0, i).filter((_, j) => s.seen[j]).flat().map(termKey));
   return s.notes[i].filter((n) => {
     const key = termKey(n);
     const first = !before.has(key);
@@ -157,11 +166,17 @@ window.addEventListener('pointermove', ({ target, clientX: x, clientY: y }) => {
   if (pointed !== before) tick();
 }, true);
 
-const NAMED = /([A-Za-z][\w .'/+-]*)\(([가-힣][^()]*)\)/g;
+const NAMED = /([A-Za-z][\w .'/+-]+)\(([^()]*[가-힣][^()]*)\)/g;
 const named = (text) => [...(text || '').matchAll(NAMED)].map((m) => m[1].toLowerCase());
 function once(i) {
-  const isNamed = (term) => s.ko.slice(0, i).some((ko) => named(ko).includes(term.toLowerCase()));
-  return s.ko[i].replace(NAMED, (all, term) => (isNamed(term) ? term : all));
+  const before = s.ko.slice(0, i).filter((_, j) => s.seen[j]);
+  const isNamed = (term) => before.some((ko) => named(ko).includes(term.toLowerCase()));
+  const isRepeated = (all) => before.some((ko) => ko?.includes(all));
+  return s.ko[i].replace(NAMED, (all, term, name) => {
+    const isName = /^[가-힣]/.test(name);
+    const wasShown = isName ? isNamed(term) : isRepeated(all);
+    return wasShown ? term : all;
+  });
 }
 
 function newBox() {
@@ -236,7 +251,8 @@ function here() {
 
 function noteOf(target) {
   const term = target.closest('dfn')?.textContent.toLowerCase();
-  return s.notes.flat().find((n) => termKey(n) === term);
+  const now = at(s.units, video().currentTime);
+  return s.notes.slice(0, now + 1).reverse().flat().find((n) => termKey(n) === term);
 }
 
 draggable({
@@ -329,12 +345,12 @@ function goOn() {
 
 const openPanel = () => (alive() ? chrome.runtime.sendMessage({ type: 'panel' }).catch(() => {}) : refresh());
 
-const newJob = (from) => ({ from, running: 0, fails: 0, rejected: false, again: 0 });
+const newJob = (from) => ({ from, running: 0, worked: false, fails: 0, failed: 0, rejected: false, again: 0 });
 const turnOn = () => (alive() ? start() : refresh());
 function start() {
   const id = videoId();
   if (!id) return;
-  s = { id, units: [], ko: [], notes: [], tries: [], note: BUSY.read, reading: 0, whole: 0, job: newJob(0) };
+  s = { id, units: [], ko: [], notes: [], tries: [], seen: [], note: BUSY.read, reading: 0, whole: 0, job: newJob(0) };
   document.dispatchEvent(new CustomEvent('asterize-start', { detail: id }));
   button();
 }
@@ -361,6 +377,7 @@ document.addEventListener('asterize-page', async (e) => {
   const old = units.map((u) => saved[Math.round(u.a * 1000)] || []);
   me.ko = old.map((x) => x[0]);
   me.notes = old.map((x) => x[1] || []);
+  me.job.worked = me.ko.some(Boolean);
   me.tries = units.map(() => 0);
   me.info = { ...m.info, description: brief(m.info?.description) };
   me.units = units;
@@ -420,9 +437,14 @@ chrome.runtime.onMessage.addListener((m) => {
   if (s?.dead) start();
 });
 
+function known(me, from) {
+  const now = at(me.units, video()?.currentTime ?? 0);
+  return (_, i) => i < from && (me.seen[i] || i >= now);
+}
 const wanted = (me, i) => me.ko[i] === undefined && me.tries[i] < TRIES;
 async function send(me, from, n) {
   const { job } = me;
+  const sent = Date.now();
   const pick = [];
   for (let i = from; i < me.units.length && pick.length < n && wanted(me, i); i++) pick.push(i);
   if (!pick.length) return;
@@ -435,8 +457,8 @@ async function send(me, from, n) {
   const ask = {
     type: 'translate', video: me.id, title: videoTitle(), info: me.info,
     before: me.units.slice(Math.max(0, from - 3), from).map((u) => u.t),
-    explained: [...new Set(me.notes.slice(0, from).flat().map((n) => n[0]))].slice(-60),
-    named: [...new Set(me.ko.slice(0, from).flatMap(named))].slice(-80),
+    explained: [...new Set(me.notes.filter(known(me, from)).flat().map((n) => n[0]))].slice(-60),
+    named: [...new Set(me.ko.filter(known(me, from)).flatMap(named))].slice(-80),
     lines: pick.map((i) => me.units[i].t),
     script: whole ? rest.map((u) => u.t) : [],
   };
@@ -452,27 +474,30 @@ async function send(me, from, n) {
     me.notes[i] = ko ? r.notes[k].map((n) => n.map(plain)).filter((n) => ko.toLowerCase().includes(termKey(n))) : [];
     if (ko) save[Math.round(me.units[i].a * 1000)] = [ko, me.notes[i]];
   });
-  if (!me.dead && job === me.job) report(me, r);
+  if (!me.dead && job === me.job) report(me, r, sent);
   if (!Object.keys(save).length) return;
   chrome.runtime.sendMessage({ type: 'save', id: me.id, fit: r.fit, save }).catch(() => {});
 }
 
-function report(me, r) {
+function report(me, r, sent) {
   const { job } = me;
-  const twice = job.rejected && !!r?.rejected;
+  const useless = !job.worked && job.rejected && !!r?.rejected;
   job.rejected = !!r?.rejected;
-  if (job.rejected && !twice) return;
+  if (job.rejected && !useless) return;
   if (!r?.error) {
+    job.worked = true;
     job.fails = 0;
     me.note = BUSY.translate;
     return;
   }
-  me.note = twice ? `${r.text} 다른 번역 모델을 선택해 주십시오.` : r.text;
-  if (r.stop || twice) {
+  me.note = useless ? `${r.text} 다른 번역 모델을 선택해 주십시오.` : r.text;
+  if (r.stop || useless) {
     me.dead = true;
     me.stuck = true;
     return;
   }
+  if (sent < job.failed) return;
+  job.failed = Date.now();
   job.fails++;
   job.again = Date.now() + Math.min(MAX_WAIT, 2 ** job.fails) * 1000;
 }
@@ -496,24 +521,44 @@ function tick() {
   if (!v || player().classList.contains('ad-showing')) return draw('');
   if (!s.units.length || s.dead) return draw('', true, [], s.note);
   show(v.currentTime);
-  if (!s.job.fails || (Date.now() >= s.job.again && !document.hidden)) sendAhead(v.currentTime);
+  if (!s.job.fails || (Date.now() >= s.job.again && !document.hidden)) prepare(v.currentTime);
 }
 function show(t) {
   const i = at(s.units, t);
   const notes = notesFor(i, t);
   if (!isLive(i, t)) draw('', false, notes);
-  else if (s.ko[i]) draw(star(turns(once(i)), notesAt(i), notes), false, notes);
-  else if (s.ko[i] === null || s.tries[i] < TRIES) draw('', true, [], status());
+  else if (s.ko[i]) {
+    draw(star(turns(once(i)), notesAt(i), notes), false, notes);
+    s.seen[i] = true;
+  } else if (s.ko[i] === null || s.tries[i] < TRIES) draw('', true, [], status());
   else draw(turns(s.units[i].t), true, notes);
 }
-function sendAhead(t) {
+function prepare(t) {
+  const { job } = s;
+  const unsure = job.rejected && !job.worked;
+  if (unsure && job.running) return;
   const i = at(s.units, t);
   const next = isLive(i, t) ? i : i + 1;
-  const end = t + (Date.now() < s.reading ? SOON : AHEAD);
-  const last = Math.min(next + MANY, s.units.length);
-  for (let j = next; j < last && s.units[j].a < end; j++) {
-    if (s.job.running >= MAX_RUNNING) return;
-    if (wanted(s, j)) send(s, j, s.units[j].a < t + SOON ? FIRST : BATCH);
+  const reading = Date.now() < s.reading;
+  const far = (j) => Math.max(s.units[j].a - t, t - s.units[j].b, 0);
+  const near = [];
+  for (let j = Math.max(next - MANY, 0); j < Math.min(next + MANY, s.units.length); j++) {
+    const inReach = reading ? j >= next && far(j) < SOON : far(j) < AROUND;
+    if (inReach && wanted(s, j)) near.push(j);
   }
+  const turn = (j) => far(j) - (j >= next ? SOON : 0);
+  const most = job.worked && !job.fails ? MAX_RUNNING : CAREFUL;
+  for (const j of near.sort((x, y) => turn(x) - turn(y))) {
+    const soon = j >= next && far(j) < SOON;
+    if (job.running >= (soon ? MAX_RUNNING + URGENT : most)) return;
+    if (!wanted(s, j)) continue;
+    if (j >= next) send(s, j, soon ? FIRST : BATCH);
+    else send(s, startOf(j), BATCH);
+  }
+}
+function startOf(end) {
+  let i = end;
+  while (i > 0 && end - i < BATCH - 1 && wanted(s, i - 1)) i--;
+  return i;
 }
 setInterval(tick, 200);

@@ -12,6 +12,8 @@ Asterize is a Chrome extension for Korean speakers who study with English videos
 
 - It joins short caption lines into sentences before it translates them.
 - It reads all the captions before it translates, to correct names and terms that automatic captions got wrong.
+- It translates about five minutes before and after the current position in advance, so a short jump does not mean another wait.
+- It works with automatic captions and with replays of live streams.
 - It keeps technical terms in English and adds a one-line note to the difficult ones. The user can set how well they know each field.
 - When the user presses a term or Aster, the star on the video, it pauses the video and explains the term from that frame and the captions around it.
 - The user can ask a question about that explanation right there and read the answer in the same place.
