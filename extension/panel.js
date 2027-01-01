@@ -1,6 +1,6 @@
 const root = document.getElementById('screen');
 const USAGE = 'https://chatgpt.com/settings/usage';
-const SITE = 'https://sanghyeokk-lee.github.io/asterize/';
+const SITE = 'https://asterize.app/';
 const tell = (type, more) => chrome.runtime.sendMessage({ type, ...more }).catch(() => {});
 
 function press(e, work) {

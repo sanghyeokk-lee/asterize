@@ -83,15 +83,15 @@ mark { background: none; color: inherit; text-decoration: underline wavy 2px #e5
 .guide i { display: inline-block; font-style: normal; }
 .level .scene { --line: 1.25; --note: 1.2; min-height: 386px; }
 
-.channels { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 72px; }
-.channels h2 { text-wrap: balance; }
-.channels ul { grid-area: 1 / 2 / span 2; color: var(--sub); font-size: 16px; }
+.channels { display: grid; grid-template-columns: 1fr auto; gap: 40px 72px; }
+.channels :is(h2, li) { text-wrap: balance; }
+.channels ul { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; color: var(--sub); font-size: 16px; }
 .channels b { color: var(--ink); font-size: 18px; }
 .channels .line { padding: 16px 0; border-top: 1px solid var(--line); border-radius: 0; }
 .channels .line:hover { background: none; }
 .channels .line:hover b { text-decoration: underline; }
 .channels .small { margin-top: 16px; }
-.channels .voice { display: grid; grid-template-columns: auto 72px; justify-content: start; align-items: center; align-self: end; gap: 20px; }
+.channels .voice { grid-area: 1 / 2; display: grid; grid-template-columns: auto 72px; justify-content: start; align-items: center; align-self: end; gap: 20px; }
 .channels .voice p { background: var(--card); }
 .channels .voice p::after { border-left-color: var(--card); }
 
@@ -111,7 +111,8 @@ mark { background: none; color: inherit; text-decoration: underline wavy 2px #e5
 
 @media (max-width: 1219px) {
   .hero, .level, .channels, .last { grid-template-columns: 1fr; gap: 40px; }
-  .channels ul { grid-area: auto; }
+  .channels ul { display: block; }
+  .channels .voice { grid-area: auto; }
   #why { display: block; }
   .story .scene small { position: static; }
   .story .scene .aster { top: 44px; }
