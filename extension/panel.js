@@ -1,5 +1,6 @@
 const root = document.getElementById('screen');
 const USAGE = 'https://chatgpt.com/settings/usage';
+const SITE = 'https://sanghyeokk-lee.github.io/asterize/';
 const tell = (type, more) => chrome.runtime.sendMessage({ type, ...more }).catch(() => {});
 
 function press(e, work) {
@@ -190,6 +191,7 @@ const PAGES = {
       tile('chip', '번역 모델', modelName(now().gpt), 'model'),
       tile('star', '애스터', now().buddyOff ? '꺼짐' : '켜짐', 'buddy')),
     voice(),
+    share(),
     el('nav', '', button('quiet', 'OpenAI 계정 설정', () => go('account'))),
   ],
   size: () => [
@@ -268,17 +270,39 @@ const PAGES = {
 for (const k of ORDER) PAGES[k] = () => question(k);
 
 const MAIL = 'asterize.ai@gmail.com';
+const INVITE = '불편한 점이나 바라는 점을 알려 주세요. 하나하나 읽고 계속 고쳐 나갈게요.';
 const voice = () => el('section', 'voice',
-  el('p', '', '불편한 점이나 바라는 점을 알려 주세요. 하나하나 읽고 계속 고쳐 나갈게요.'), aster(),
+  Object.assign(el('p', '', INVITE), { role: 'status' }), aster(),
   big('의견 보내기', () => go('mail'), 'ink'));
 async function copyMail(b) {
   await navigator.clipboard.writeText(MAIL);
   b.textContent = '복사 완료';
 }
+const LINE = '영어라서 미뤄 뒀던 유튜브 영상, 이제 한국어로 보는 중';
+const POSTS = {
+  x: { name: 'X에 공유', page: 'https://x.com/intent/tweet' },
+  threads: { name: 'Threads에 공유', page: 'https://www.threads.com/intent/post' },
+};
+function share() {
+  const filled = `?text=${encodeURIComponent(LINE)}&url=${encodeURIComponent(SITE)}`;
+  const label = (name, e) => Object.assign(e, { ariaLabel: name, title: name });
+  return el('section', 'share',
+    el('b', '', '친구에게 공유'),
+    label('링크 복사', button('', icon('link'), copyLink)),
+    ...Object.entries(POSTS).map(([image, { name, page }]) =>
+      label(name, link('', icon(image), page + filled))));
+}
+async function copyLink() {
+  await navigator.clipboard.writeText(SITE);
+  const bubble = root.querySelector('.voice p');
+  bubble.textContent = '링크를 복사했어요. 원하는 곳에 붙여넣어 주세요.';
+  await rest(4000);
+  bubble.textContent = INVITE;
+}
 const NEWS = {
+  '0.43': '링크 복사, X, Threads로 친구에게 공유',
   '0.42': '보고 있는 곳의 앞뒤 5분을 미리 번역',
   '0.41': '라이브 다시보기(youtube.com/live 주소)에서도 자막 번역',
-  '0.40': '번역 모델 화면에서 ChatGPT 사용량 관리로 바로 이동',
 };
 function news() {
   const { name, version } = chrome.runtime.getManifest();

@@ -93,12 +93,19 @@ section :is(button, a).line:not([role])::after { content: ""; flex: none; width:
 
 #screen .voice { display: grid; grid-template-columns: 1fr 72px; align-items: center; gap: 16px; padding: 20px; }
 .voice p { position: relative; padding: 14px 16px; border-radius: 16px; background: var(--soft); font-weight: 600; text-wrap: pretty; }
+#screen .voice p { display: grid; align-content: center; min-height: calc(3lh + 28px); }
 .voice p::after { content: ""; position: absolute; top: calc(50% - 7px); left: 100%; border: 7px solid transparent; border-left-color: var(--soft); }
 .voice .aster { width: 72px; height: 72px; overflow: visible; }
 .aster :is(.sleep, .talk), .aster:not([data-act="laugh"]) .laugh, .aster:not([data-act="wink"]) .wink, .aster:not([data-act="cry"]) .cry { display: none; }
 .aster:is([data-act="laugh"], [data-act="wink"], [data-act="cry"]) .calm { display: none; }
 .aster:not([data-act="glasses"]) :is(.glasses, .mustache) { opacity: 0; }
 .voice .big { grid-column: 1 / -1; }
+
+#screen .share { padding: 10px 16px 10px 20px; }
+.share :is(button, a) { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--soft); }
+.share :is(button, a):hover { background: var(--line); }
+.share .icon { color: var(--ink); }
+.share a svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
 
 #screen .news header { height: auto; margin: 0; padding-right: 12px; gap: 8px; }
 #screen .news h2 { flex: 1; padding: 12px; }
@@ -166,8 +173,9 @@ textarea { display: block; width: 100%; height: 176px; padding: 16px; border-rad
 #screen .turn { padding: 0; overflow: hidden; }
 .turn .player { border-radius: 0; }
 @media (max-height: 859px) { .turn .player { display: none; } }
-.how { display: flex; align-items: center; gap: 8px; padding: 14px 16px 14px 20px; color: var(--sub); font-size: 13px; }
-.how b { flex: 1; color: var(--ink); font-size: 17px; letter-spacing: -.02em; }
+.how, .share { display: flex; align-items: center; gap: 8px; }
+.how { padding: 14px 16px 14px 20px; color: var(--sub); font-size: 13px; }
+:is(.how, .share) b { flex: 1; color: var(--ink); font-size: 17px; letter-spacing: -.02em; }
 .how kbd { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--soft); box-shadow: inset 0 -3px 0 var(--line); color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; }
 .how kbd:has(svg) { background: #2a2e36; box-shadow: none; }
 .how .star { display: none; }
@@ -194,8 +202,8 @@ section:has(.keys) .sub { padding: 0 12px; }
 @media (prefers-reduced-motion: no-preference) {
   .next { animation: next .32s cubic-bezier(.2, .8, .2, 1); }
   .back { animation: back .32s cubic-bezier(.2, .8, .2, 1); }
-  .big, .line, .tile, .keys button { transition: transform .15s, background .15s; }
-  :is(.big, .tile, button.line, a.line, .keys button):active:not(:disabled) { transform: scale(.97); }
+  .big, .line, .tile, .keys button, .share :is(button, a) { transition: transform .15s, background .15s; }
+  :is(.big, .tile, button.line, a.line, .keys button, .share button, .share a):active:not(:disabled) { transform: scale(.97); }
   .grades::before, [role="switch"]::after { transition: transform .22s cubic-bezier(.2, .8, .2, 1), background .22s, background-position .22s; }
   .slider input::-webkit-slider-thumb { transition: transform .15s; }
   .slider input:active::-webkit-slider-thumb { transform: scale(1.15); }
