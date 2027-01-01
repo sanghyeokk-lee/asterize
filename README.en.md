@@ -4,7 +4,7 @@
 
 Asterize is a Chrome extension for Korean speakers who study with English videos on YouTube. It adds Korean subtitles to the video and explains difficult terms. The interface is in Korean.
 
-**[Website (in Korean)](https://sanghyeokk-lee.github.io/asterize/)** · **[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/hnfaeicbepmdlikjdfahppgafoffgcfb)**
+**[Website (in Korean)](https://asterize.app/)** · **[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/hnfaeicbepmdlikjdfahppgafoffgcfb)**
 
 ![Korean subtitles on an English lecture, with a small star explaining the term "KV cache"](store/1-footnote.png)
 
@@ -24,7 +24,7 @@ Each user signs in on OpenAI's own page with [Sign in with ChatGPT](https://deve
 
 ## Privacy
 
-Asterize has no server. Chrome sends all the captions of the video, including parts the user has not watched, the video's title, channel and description, and the user's own settings directly to OpenAI. It sends one frame of the video only when the user asks for a longer explanation or asks a question about it. A question is sent together with that explanation and the earlier questions and answers. Sign-in tokens stay in Chrome's session storage, which Chrome clears when it closes. See the [privacy policy](https://sanghyeokk-lee.github.io/asterize/extension/privacy.html#en).
+Asterize has no server. Chrome sends all the captions of the video, including parts the user has not watched, the video's title, channel and description, and the user's own settings directly to OpenAI. It sends one frame of the video only when the user asks for a longer explanation or asks a question about it. A question is sent together with that explanation and the earlier questions and answers. Sign-in tokens stay in Chrome's session storage, which Chrome clears when it closes. See the [privacy policy](https://asterize.app/extension/privacy.html#en).
 
 ## Status
 

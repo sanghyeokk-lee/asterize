@@ -8,7 +8,7 @@ It has no server of its own. [Read the English summary.](README.en.md)
 
 유튜브의 영어 자막을 한국어로 번역해 영상 위에 보여 주고, 어려운 용어를 설명하는 크롬 확장 프로그램입니다. 좋은 강의와 대담은 대부분 영어로 되어 있어서, 원본을 한국어로 보며 공부하려고 만들었습니다.
 
-- **[소개 페이지](https://sanghyeokk-lee.github.io/asterize/)**
+- **[소개 페이지](https://asterize.app/)**
 - **[Chrome 웹 스토어에서 설치](https://chromewebstore.google.com/detail/hnfaeicbepmdlikjdfahppgafoffgcfb)**
 
 지금은 베타 테스트 중입니다. 번역이 이상하거나 작동하지 않는 부분이 있으면 [알려 주십시오](#의견-보내기).
@@ -72,7 +72,7 @@ Asterize는 자체 서버를 운영하지 않습니다. 개발자는 이용자�
 - **더 자세한 설명을 요청할 때:** 위의 영상 정보와 설정한 내용, 멈춘 화면 1장, 멈춘 곳의 앞 1분과 뒤 30초의 자막
 - **설명을 읽고 질문할 때:** 위의 정보, 입력한 질문, 그 설명과 앞서 주고받은 질문과 답변
 
-로그인 정보와 번역은 Chrome을 종료하면 삭제됩니다. 자세한 내용은 [개인정보 처리방침](https://sanghyeokk-lee.github.io/asterize/extension/privacy.html)에 있습니다.
+로그인 정보와 번역은 Chrome을 종료하면 삭제됩니다. 자세한 내용은 [개인정보 처리방침](https://asterize.app/extension/privacy.html)에 있습니다.
 
 ## 의견 보내기
 
