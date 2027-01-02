@@ -1,8 +1,9 @@
+@font-face { font-family: "Pretendard"; font-weight: 45 920; src: url("PretendardVariable.woff2"); }
 :root { color-scheme: light dark; --key: #ffd84a; --bg: #f2f4f6; --card: #fff; --soft: #eceff2; --line: #dde1e6; --ink: #191c20; --sub: #626a75; --edge: #8a929c; --thumb: #fff; --off: #eceff2; --pick: #fffbea;
   --check: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23191c20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m7 12.5 3.5 3.5 6.5-7.5"/></svg>'); }
 @media (prefers-color-scheme: dark) { :root { --bg: #101113; --card: #1c1e22; --soft: #2a2d32; --line: #3a3e45; --ink: #f5f6f7; --sub: #989fa9; --edge: #6b727c; --thumb: #4b515a; --off: #1c1e22; --pick: #26282d; } }
 * { box-sizing: border-box; margin: 0; }
-body { background: var(--bg); color: var(--ink); font: 500 15px/1.5 "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
+body { background: var(--bg); color: var(--ink); font: 500 15px/1.5 "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", system-ui, sans-serif; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
 button, input, textarea { border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
 button { padding: 0; text-align: inherit; cursor: pointer; }
 a { color: inherit; }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Asterize Beta",
-  "version": "0.43.3",
+  "version": "0.44.0",
   "description": "유튜브 영어 자막을 내 ChatGPT 구독으로 번역하고, 어려운 용어를 내 수준에 맞게 설명합니다.",
   "icons": {
     "16": "icon16.png",
@@ -74,9 +74,17 @@
       "matches": [
         "https://auth.openai.com/*"
       ]
+    },
+    {
+      "resources": [
+        "PretendardVariable.woff2"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
     }
   ],
   "content_security_policy": {
-    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://auth.openai.com https://api.openai.com"
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://auth.openai.com https://api.openai.com"
   }
 }

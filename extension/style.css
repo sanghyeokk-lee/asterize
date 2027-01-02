@@ -1,3 +1,4 @@
+@font-face { font-family: "Pretendard"; font-weight: 45 920; src: url("chrome-extension://__MSG_@@extension_id__/PretendardVariable.woff2"); }
 :root { --asterize-color: #ffd84a; }
 #asterize-box { position: absolute; left: 0; right: 0; z-index: 60; text-align: center; pointer-events: none; padding: 0 5%; transition: top .15s, bottom .15s;
   font-family: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", system-ui, sans-serif; font-weight: 600; line-height: 1.62; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; white-space: pre-line; }

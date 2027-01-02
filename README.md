@@ -98,3 +98,4 @@ Asterize는 자체 서버를 운영하지 않습니다. 개발자는 이용자�
 
 [MIT License](LICENSE). 
 - 수식을 그리는 [KaTeX](https://katex.org)의 저작권 표시는 [extension/katex-license.txt](extension/katex-license.txt)에 있습니다.
+- Windows에서 사용하는 글꼴 [Pretendard](https://github.com/orioncactus/pretendard)에는 MIT 라이선스가 아니라 SIL Open Font License 1.1이 적용됩니다. 저작권 표시는 [extension/pretendard-license.txt](extension/pretendard-license.txt)에 있습니다.

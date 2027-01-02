@@ -36,4 +36,4 @@ Send feedback to [asterize.ai@gmail.com](mailto:asterize.ai@gmail.com).
 
 The code was written with Anthropic's Claude Code.
 
-Asterize is not affiliated with or endorsed by OpenAI, YouTube or Google. The code is released under the [MIT License](LICENSE), which does not cover the ChatGPT logo files in `extension`.
+Asterize is not affiliated with or endorsed by OpenAI, YouTube or Google. The code is released under the [MIT License](LICENSE), which does not cover the ChatGPT logo files in `extension`. The bundled [Pretendard](https://github.com/orioncactus/pretendard) font is under the [SIL Open Font License 1.1](extension/pretendard-license.txt).

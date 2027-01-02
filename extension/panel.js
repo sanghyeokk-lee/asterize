@@ -300,9 +300,9 @@ async function copyLink() {
   bubble.textContent = INVITE;
 }
 const NEWS = {
+  '0.44': 'Windows에서 글자를 Pretendard 글꼴로 표시',
   '0.43': '링크 복사, X, Threads로 친구에게 공유',
   '0.42': '보고 있는 곳의 앞뒤 5분을 미리 번역',
-  '0.41': '라이브 다시보기(youtube.com/live 주소)에서도 자막 번역',
 };
 function news() {
   const { name, version } = chrome.runtime.getManifest();
